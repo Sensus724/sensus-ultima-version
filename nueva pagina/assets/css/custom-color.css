@@ -1,0 +1,51 @@
+/* Archivo CSS personalizado para cambiar el color de todos los textos */
+
+/* Aplicar el color de texto a todos los elementos de texto */
+body, p, h1, h2, h3, h4, h5, h6, a, span, div, li, td, th, input, textarea, button, label {
+    color: var(--text-color) !important;
+}
+
+/* Asegurar que el color primario sea consistente en todos los elementos que lo usan */
+.logo span, .nav-item.active, .nav-item:hover, .section-title span, .feature-icon, 
+.cta-content h2 span, .pricing-badge, .team-name, .accordion-button:not(.collapsed),
+.blog-category, .pagination .active a {
+    color: var(--primary-color) !important;
+}
+
+/* Excepciones para elementos que deben mantener su color original */
+.cta-button.primary, 
+.hero-badge,
+.social-links a:hover,
+.auth-submit,
+.chatbot-header,
+.bot-message .avatar,
+.user-message .message-content,
+.btn-primary,
+.badge-primary,
+.progress-bar {
+    color: white !important;
+}
+
+/* Asegurar que los enlaces en hover mantengan el color primario */
+a:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Asegurar que los elementos con fondo de color primario sean consistentes */
+.cta-button.primary, .btn-primary, .badge-primary, .progress-bar,
+.pricing-popular .pricing-header, .feature-card:hover .feature-icon,
+.testimonial-avatar, .team-social a:hover, .pagination .active a {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+/* Mejorar la apariencia general */
+.card, .feature-card, .pricing-card, .team-card, .testimonial-card, .blog-card {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s ease !important;
+}
+
+.card:hover, .feature-card:hover, .pricing-card:hover, .team-card:hover, .testimonial-card:hover, .blog-card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1) !important;
+}

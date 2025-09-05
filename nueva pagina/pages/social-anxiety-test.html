@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Ansiedad Social | Sensus</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+    <link rel="stylesheet" href="../assets/css/modern.css">
+    <link rel="stylesheet" href="../assets/css/custom-color.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../assets/js/api-service.js"></script>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <span>Sensus</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html" class="nav-item"><i class="fas fa-home"></i>Inicio</a>
+                    <a href="anxiety-types.html" class="nav-item"><i class="fas fa-brain"></i>Tipos de Ansiedad</a>
+                    <a href="evaluation.html" class="nav-item"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                    <a href="therapeutic-help.html" class="nav-item"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a>
+                    <a href="blog.html" class="nav-item"><i class="fas fa-blog"></i>Blog</a>
+                    <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i>Contacto</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main style="margin-top:120px;position:relative;overflow:hidden;">
+        <div id="particles-social" class="section-particles" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;"></div>
+        <div style="position:relative;z-index:1;">
+        <section class="social-test-section" id="socialTest">
+            <div class="container">
+                <h2>Test de Ansiedad Social</h2>
+                <p class="section-description">Evalúa tu nivel de ansiedad en situaciones sociales</p>
+                <div class="test-container">
+                    <div class="test-intro">
+                        <h3>Instrucciones</h3>
+                        <p>Este test consta de 15 preguntas que evalúan diferentes aspectos de la ansiedad social. Por favor, responde cada pregunta según cómo te has sentido en el último mes.</p>
+                        <button class="start-test-btn" id="startTest" type="button">Comenzar Test</button>
+                    </div>
+                    <form id="socialForm" class="test-form" style="display: none;">
+                        <!-- Preguntas -->
+                        <div class="question-group">
+                            <h4>1. Miedo a hablar en público</h4>
+                            <p class="question-desc">¿Sientes miedo o ansiedad intensa cuando debes hablar frente a otras personas?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q1" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q1" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q1" value="2" required> A veces</label>
+                                <label><input type="radio" name="q1" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q1" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>2. Evitación de reuniones sociales</h4>
+                            <p class="question-desc">¿Evitas asistir a fiestas, reuniones o eventos sociales por miedo a sentirte incómodo?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q2" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q2" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q2" value="2" required> A veces</label>
+                                <label><input type="radio" name="q2" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q2" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>3. Miedo al juicio</h4>
+                            <p class="question-desc">¿Te preocupa excesivamente lo que otros puedan pensar de ti?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q3" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q3" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q3" value="2" required> A veces</label>
+                                <label><input type="radio" name="q3" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q3" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>4. Síntomas físicos</h4>
+                            <p class="question-desc">¿Experimentas síntomas físicos (sudoración, temblores, palpitaciones) en situaciones sociales?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q4" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q4" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q4" value="2" required> A veces</label>
+                                <label><input type="radio" name="q4" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q4" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>5. Miedo a ser el centro de atención</h4>
+                            <p class="question-desc">¿Te sientes incómodo cuando eres el centro de atención?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q5" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q5" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q5" value="2" required> A veces</label>
+                                <label><input type="radio" name="q5" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q5" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>6. Dificultad para iniciar conversaciones</h4>
+                            <p class="question-desc">¿Te resulta difícil iniciar o mantener conversaciones con personas que no conoces bien?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q6" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q6" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q6" value="2" required> A veces</label>
+                                <label><input type="radio" name="q6" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q6" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>7. Miedo a comer en público</h4>
+                            <p class="question-desc">¿Te sientes ansioso al comer o beber en presencia de otras personas?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q7" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q7" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q7" value="2" required> A veces</label>
+                                <label><input type="radio" name="q7" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q7" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>8. Anticipación ansiosa</h4>
+                            <p class="question-desc">¿Te preocupas durante días o semanas antes de un evento social?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q8" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q8" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q8" value="2" required> A veces</label>
+                                <label><input type="radio" name="q8" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q8" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>9. Miedo a conocer gente nueva</h4>
+                            <p class="question-desc">¿Te sientes ansioso cuando debes conocer a personas nuevas?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q9" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q9" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q9" value="2" required> A veces</label>
+                                <label><input type="radio" name="q9" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q9" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>10. Evitación de figuras de autoridad</h4>
+                            <p class="question-desc">¿Evitas hablar con personas en posiciones de autoridad (jefes, profesores)?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q10" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q10" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q10" value="2" required> A veces</label>
+                                <label><input type="radio" name="q10" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q10" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>11. Miedo a ser observado</h4>
+                            <p class="question-desc">¿Te sientes incómodo cuando realizas tareas mientras otros te observan (escribir, trabajar, etc.)?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q11" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q11" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q11" value="2" required> A veces</label>
+                                <label><input type="radio" name="q11" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q11" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>12. Evitación de expresar opiniones</h4>
+                            <p class="question-desc">¿Evitas expresar tus opiniones por miedo a ser criticado o rechazado?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q12" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q12" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q12" value="2" required> A veces</label>
+                                <label><input type="radio" name="q12" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q12" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>13. Impacto en la vida diaria</h4>
+                            <p class="question-desc">¿Tu ansiedad social interfiere con tu trabajo, estudios o vida cotidiana?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q13" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q13" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q13" value="2" required> A veces</label>
+                                <label><input type="radio" name="q13" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q13" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>14. Preocupación por avergonzarse</h4>
+                            <p class="question-desc">¿Te preocupa excesivamente hacer algo vergonzoso o humillante en situaciones sociales?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q14" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q14" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q14" value="2" required> A veces</label>
+                                <label><input type="radio" name="q14" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q14" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <div class="question-group">
+                            <h4>15. Evitación de relaciones cercanas</h4>
+                            <p class="question-desc">¿Evitas establecer relaciones cercanas por miedo al rechazo o a la intimidad?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q15" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q15" value="1" required> Raramente</label>
+                                <label><input type="radio" name="q15" value="2" required> A veces</label>
+                                <label><input type="radio" name="q15" value="3" required> Frecuentemente</label>
+                                <label><input type="radio" name="q15" value="4" required> Siempre</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-test-btn">Evaluar Resultados</button>
+                    </form>
+                    <div id="testResults" class="test-results" style="display: none;">
+                        <h3>Resultados de tu Evaluación</h3>
+                        <div class="score-container">
+                            <div class="score-circle">
+                                <span id="totalScore">0</span>
+                                <span class="score-label">Puntos</span>
+                            </div>
+                        </div>
+                        <div class="result-description">
+                            <h4>Interpretación</h4>
+                            <p id="resultText"></p>
+                        </div>
+                        <div class="recommendations">
+                            <h4>Recomendaciones</h4>
+                            <ul id="recommendationsList"></ul>
+                        </div>
+                        <div id="activitiesTasks"></div>
+                        <button class="retake-test-btn" id="retakeTest">Realizar Test Nuevamente</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sensus</h3>
+                    <p>Tu compañero en el camino hacia el bienestar mental.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="anxiety-types.html">Tipos de Ansiedad</a></li>
+                        <li><a href="evaluation.html">Evaluación</a></li>
+                        <li><a href="therapeutic-help.html">Ayuda Terapéutica</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>Email: sensusdes@gmail.com</p>
+                    <p>Instagram: <a href="https://instagram.com/sensus_des" target="_blank">@sensus_des</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sensus. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <div id="authComponentsContainer"></div>
+    <div id="chatbotComponentContainer"></div>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="../database/config.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/init-auth.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/modern.js"></script>
+    <script src="../assets/js/social-anxiety.js"></script>
+    <script>
+        // Cargar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar componentes de autenticación
+            fetch('../components/auth-forms.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('authComponentsContainer').innerHTML = html;
+                    // Inicializar autenticación después de cargar componentes
+                    if (typeof initAuth === 'function') {
+                        initAuth();
+                    }
+                });
+
+            // Cargar componente de chatbot
+            fetch('../components/chatbot.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('chatbotComponentContainer').innerHTML = html;
+                    // Inicializar chatbot después de cargar componente
+                    if (typeof initChatbot === 'function') {
+                        initChatbot();
+                    }
+                });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Información detallada sobre los diferentes tipos de ansiedad, síntomas y tratamientos - Sensus">
+    <meta name="keywords" content="ansiedad, trastorno de ansiedad generalizada, fobia social, trastorno de pánico, TOC, salud mental">
+    <title>Tipos de Ansiedad - Sensus</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/auth-menu.css">
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+    <link rel="stylesheet" href="../assets/css/modern.css">
+    <link rel="stylesheet" href="../assets/css/custom-color.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="index.html">
+                        <span>Sensus</span>
+                    </a>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="../index.html" class="nav-item"><i class="fas fa-home"></i>Inicio</a>
+                    <a href="anxiety-types.html" class="nav-item active"><i class="fas fa-brain"></i>Tipos de Ansiedad</a>
+                    <a href="evaluation.html" class="nav-item"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                    <a href="therapeutic-help.html" class="nav-item"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a>
+                    <a href="blog.html" class="nav-item"><i class="fas fa-blog"></i>Blog</a>
+                    <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i>Contacto</a>
+                </div>
+                <div id="authMenuContainer" class="auth-menu-container">
+                    <!-- Los botones de autenticación del menú se cargarán dinámicamente con JavaScript -->
+                </div>
+                <button class="theme-toggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Menú móvil -->
+    <div class="mobile-nav">
+        <ul class="mobile-nav-links">
+            <li class="mobile-nav-item"><a href="../index.html"><i class="fas fa-home"></i>Inicio</a></li>
+            <li class="mobile-nav-item active"><a href="anxiety-types.html"><i class="fas fa-brain"></i>Tipos de Ansiedad</a></li>
+            <li class="mobile-nav-item"><a href="evaluation.html"><i class="fas fa-clipboard-check"></i>Evaluación</a></li>
+            <li class="mobile-nav-item"><a href="therapeutic-help.html"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a></li>
+            <li class="mobile-nav-item"><a href="blog.html"><i class="fas fa-blog"></i>Blog</a></li>
+            <li class="mobile-nav-item"><a href="contact.html"><i class="fas fa-envelope"></i>Contacto</a></li>
+            <li class="mobile-nav-item mobile-auth-item" id="mobileAuthMenuContainer">
+                <!-- Los botones de autenticación móvil se cargarán dinámicamente con JavaScript -->
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Overlay para el menú móvil -->
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="section page-hero">
+        <div id="particles-anxiety" class="section-particles"></div>
+        <div class="container">
+            <h1 class="section-title">Tipos de Ansiedad</h1>
+            <p class="section-subtitle">Comprende los diferentes tipos de ansiedad, sus síntomas y tratamientos</p>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="section anxiety-types-content">
+        <div class="container">
+            <!-- Ansiedad Generalizada -->
+            <section class="anxiety-type-detail scroll-animation">
+                <div class="type-header">
+                    <div class="type-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h2 class="section-title">Trastorno de Ansiedad Generalizada (TAG)</h2>
+                </div>
+                <div class="type-content">
+                    <div class="description">
+                        <h3>¿Qué es?</h3>
+                        <p>El TAG se caracteriza por una preocupación excesiva y persistente sobre diversos aspectos de la vida diaria, incluso cuando no hay razones evidentes para preocuparse.</p>
+                    </div>
+                    <div class="symptoms">
+                        <h3>Síntomas Principales</h3>
+                        <ul>
+                            <li>Preocupación constante y difícil de controlar</li>
+                            <li>Dificultad para concentrarse</li>
+                            <li>Fatiga</li>
+                            <li>Irritabilidad</li>
+                            <li>Tensión muscular</li>
+                            <li>Problemas de sueño</li>
+                        </ul>
+                    </div>
+                    <div class="impact">
+                        <h3>Impacto en la Vida Diaria</h3>
+                        <p>El TAG puede afectar significativamente el trabajo, las relaciones sociales y la calidad de vida en general. Las personas con TAG suelen tener dificultades para relajarse y pueden experimentar síntomas físicos como dolores de cabeza o problemas digestivos.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trastorno de Pánico -->
+            <section class="anxiety-type-detail scroll-animation">
+                <div class="type-header">
+                    <div class="type-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h2 class="section-title">Trastorno de Pánico</h2>
+                </div>
+                <div class="type-content">
+                    <div class="description">
+                        <h3>¿Qué es?</h3>
+                        <p>El trastorno de pánico se caracteriza por ataques súbitos de miedo intenso que pueden ocurrir sin previo aviso. Estos ataques pueden ser tan intensos que la persona puede sentir que está perdiendo el control o que está en peligro.</p>
+                    </div>
+                    <div class="symptoms">
+                        <h3>Síntomas Principales</h3>
+                        <ul>
+                            <li>Palpitaciones o ritmo cardíaco acelerado</li>
+                            <li>Sudoración</li>
+                            <li>Temblores o sacudidas</li>
+                            <li>Sensación de ahogo</li>
+                            <li>Dolor en el pecho</li>
+                            <li>Náuseas o malestar abdominal</li>
+                            <li>Miedo a morir o a perder el control</li>
+                        </ul>
+                    </div>
+                    <div class="impact">
+                        <h3>Impacto en la Vida Diaria</h3>
+                        <p>Las personas con trastorno de pánico pueden desarrollar agorafobia, evitando lugares o situaciones donde han tenido ataques de pánico. Esto puede llevar a un aislamiento social significativo.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ansiedad Social -->
+            <section class="anxiety-type-detail scroll-animation">
+                <div class="type-header">
+                    <div class="type-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2 class="section-title">Trastorno de Ansiedad Social</h2>
+                </div>
+                <div class="type-content">
+                    <div class="description">
+                        <h3>¿Qué es?</h3>
+                        <p>La ansiedad social se caracteriza por un miedo intenso a situaciones sociales o actuaciones en público, donde la persona teme ser juzgada, evaluada negativamente o rechazada.</p>
+                    </div>
+                    <div class="symptoms">
+                        <h3>Síntomas Principales</h3>
+                        <ul>
+                            <li>Miedo intenso a situaciones sociales</li>
+                            <li>Evitación de interacciones sociales</li>
+                            <li>Ruborización</li>
+                            <li>Tensión muscular</li>
+                            <li>Dificultad para hablar</li>
+                            <li>Sudoración excesiva</li>
+                        </ul>
+                    </div>
+                    <div class="impact">
+                        <h3>Impacto en la Vida Diaria</h3>
+                        <p>La ansiedad social puede afectar significativamente las relaciones personales, el desarrollo profesional y la calidad de vida. Las personas pueden evitar situaciones sociales importantes, lo que puede llevar al aislamiento.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trastorno de Ansiedad por Separación -->
+            <section class="anxiety-type-detail scroll-animation">
+                <div class="type-header">
+                    <div class="type-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2 class="section-title">Trastorno de Ansiedad por Separación</h2>
+                </div>
+                <div class="type-content">
+                    <div class="description">
+                        <h3>¿Qué es?</h3>
+                        <p>Miedo o ansiedad excesiva relacionada con la separación de personas con las que se tiene un vínculo emocional fuerte.</p>
+                    </div>
+                    <div class="symptoms">
+                        <h3>Síntomas Principales</h3>
+                        <ul>
+                            <li>Angustia al anticipar la separación</li>
+                            <li>Preocupación excesiva por perder a seres queridos</li>
+                            <li>Miedo a eventos que puedan causar separación</li>
+                            <li>Pesadillas sobre separación</li>
+                            <li>Síntomas físicos al separarse</li>
+                        </ul>
+                    </div>
+                    <div class="impact">
+                        <h3>Impacto en la Vida Diaria</h3>
+                        <p>Puede afectar las relaciones personales y la independencia, limitando la capacidad de funcionar normalmente en situaciones cotidianas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Factores de Riesgo -->
+            <section class="risk-factors scroll-animation">
+                <h2 class="section-title">Factores de Riesgo</h2>
+                <div class="factors-grid feature-grid">
+                    <div class="factor-card feature-card">
+                        <div class="factor-icon feature-icon">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h3 class="feature-title">Factores Biológicos</h3>
+                        <ul>
+                            <li>Predisposición genética</li>
+                            <li>Desequilibrios químicos en el cerebro</li>
+                            <li>Diferencias en la estructura cerebral</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="factor-card feature-card">
+                        <div class="factor-icon feature-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3 class="feature-title">Factores Ambientales</h3>
+                        <ul>
+                            <li>Experiencias traumáticas</li>
+                            <li>Estrés crónico</li>
+                            <li>Eventos de vida estresantes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="factor-card feature-card">
+                        <div class="factor-icon feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="feature-title">Factores Psicológicos</h3>
+                        <ul>
+                            <li>Rasgos de personalidad</li>
+                            <li>Patrones de pensamiento</li>
+                            <li>Experiencias de aprendizaje</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Prevención -->
+            <section class="prevention scroll-animation">
+                <h2 class="section-title">Prevención y Manejo Temprano</h2>
+                <div class="prevention-grid feature-grid">
+                    <div class="prevention-card feature-card">
+                        <div class="prevention-icon feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="feature-title">Autocuidado</h3>
+                        <ul>
+                            <li>Mantener una rutina regular</li>
+                            <li>Practicar técnicas de relajación</li>
+                            <li>Ejercicio físico regular</li>
+                            <li>Sueño adecuado</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="prevention-card feature-card">
+                        <div class="prevention-icon feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="feature-title">Apoyo Social</h3>
+                        <ul>
+                            <li>Mantener conexiones sociales</li>
+                            <li>Buscar grupos de apoyo</li>
+                            <li>Comunicación abierta con seres queridos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="prevention-card feature-card">
+                        <div class="prevention-icon feature-icon">
+                            <i class="fas fa-book-medical"></i>
+                        </div>
+                        <h3 class="feature-title">Intervención Temprana</h3>
+                        <ul>
+                            <li>Reconocer síntomas tempranos</li>
+                            <li>Buscar ayuda profesional</li>
+                            <li>Seguir tratamiento recomendado</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Testimonios -->
+            <section class="testimonials scroll-animation">
+                <h2 class="section-title">Experiencias Compartidas</h2>
+                <div class="testimonials-slider">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"Aprender sobre mi tipo de ansiedad me ayudó a entender mejor mis síntomas y buscar el tratamiento adecuado."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Testimonio 1" style="border-radius:50%;width:60px;height:60px;object-fit:cover;background:#e3e9f7;">
+                            <div class="author-info">
+                                <h4>María G.</h4>
+                                <p>Ansiedad Generalizada</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"Con el apoyo adecuado y las herramientas correctas, he podido manejar mejor mis ataques de pánico."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Testimonio 2" style="border-radius:50%;width:60px;height:60px;object-fit:cover;background:#e3e9f7;">
+                            <div class="author-info">
+                                <h4>Carlos R.</h4>
+                                <p>Trastorno de Pánico</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Recursos -->
+            <section class="resources scroll-animation">
+                <h2 class="section-title">Recursos Adicionales</h2>
+                <div class="resources-grid feature-grid">
+                    <div class="resource-card feature-card">
+                        <div class="resource-icon feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="feature-title">Guías de Autoayuda</h3>
+                        <p>Materiales descargables para manejar la ansiedad</p>
+                        <a href="#" class="resource-link">Descargar Guías</a>
+                    </div>
+                    
+                    <div class="resource-card feature-card">
+                        <div class="resource-icon feature-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 class="feature-title">Videos Educativos</h3>
+                        <p>Tutoriales y explicaciones sobre ansiedad</p>
+                        <a href="#" class="resource-link">Ver Videos</a>
+                    </div>
+                    
+                    <div class="resource-card feature-card">
+                        <div class="resource-icon feature-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="feature-title">Líneas de Ayuda</h3>
+                        <p>Contacto directo con profesionales</p>
+                        <a href="#" class="resource-link">Ver Contactos</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de FAQ -->
+            <section class="faq scroll-animation">
+                <h2 class="section-title">Preguntas Frecuentes</h2>
+                <div class="faq-grid">
+                    <div class="faq-item feature-card">
+                        <h3 class="feature-title">¿Cuál es la diferencia entre ansiedad normal y trastorno de ansiedad?</h3>
+                        <p>La ansiedad normal es una respuesta adaptativa al estrés, mientras que un trastorno de ansiedad implica síntomas más intensos y persistentes que interfieren con la vida diaria.</p>
+                    </div>
+                    
+                    <div class="faq-item feature-card">
+                        <h3 class="feature-title">¿Puede la ansiedad desaparecer por sí sola?</h3>
+                        <p>En algunos casos, la ansiedad puede mejorar sin tratamiento, pero es recomendable buscar ayuda profesional para un manejo efectivo.</p>
+                    </div>
+                    
+                    <div class="faq-item feature-card">
+                        <h3 class="feature-title">¿Qué tratamientos son más efectivos?</h3>
+                        <p>La efectividad del tratamiento varía según el individuo, pero generalmente incluye terapia psicológica, medicación (si es necesario) y cambios en el estilo de vida.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section scroll-animation">
+                <h2 class="section-title">¿Te identificas con alguno de estos síntomas?</h2>
+                <p class="section-subtitle">Realiza nuestro test de ansiedad para obtener una evaluación inicial y recomendaciones personalizadas.</p>
+                <a href="evaluation.html" class="cta-button primary">Realizar Test de Ansiedad</a>
+            </section>
+
+            <!-- Sección de Síntomas Físicos -->
+            <section class="physical-symptoms section scroll-animation">
+                <div class="container">
+                    <h2 class="section-title">Síntomas Físicos de la Ansiedad</h2>
+                    <div class="symptoms-grid">
+                        <div class="symptom-card feature-card">
+                            <div class="symptom-icon feature-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3 class="feature-title">Síntomas Cardíacos</h3>
+                            <ul>
+                                <li>Palpitaciones rápidas</li>
+                                <li>Dolor en el pecho</li>
+                                <li>Presión arterial elevada</li>
+                                <li>Sudoración excesiva</li>
+                            </ul>
+                            <div class="symptom-tips">
+                                <h4>Consejos para Manejar</h4>
+                                <p>Practica respiración profunda y ejercicios de relajación cuando notes estos síntomas.</p>
+                            </div>
+                        </div>
+
+                        <div class="symptom-card feature-card">
+                            <div class="symptom-icon feature-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3 class="feature-title">Síntomas Neurológicos</h3>
+                            <ul>
+                                <li>Mareos y vértigo</li>
+                                <li>Dolor de cabeza tensional</li>
+                                <li>Temblores</li>
+                                <li>Hormigueo en extremidades</li>
+                            </ul>
+                            <div class="symptom-tips">
+                                <h4>Consejos para Manejar</h4>
+                                <p>Mantén una postura correcta y realiza estiramientos suaves regularmente.</p>
+                            </div>
+                        </div>
+
+                        <div class="symptom-card feature-card">
+                            <div class="symptom-icon feature-icon">
+                                <i class="fas fa-lungs"></i>
+                            </div>
+                            <h3 class="feature-title">Síntomas Respiratorios</h3>
+                            <ul>
+                                <li>Dificultad para respirar</li>
+                                <li>Hiperventilación</li>
+                                <li>Sensación de ahogo</li>
+                                <li>Respiración superficial</li>
+                            </ul>
+                            <div class="symptom-tips">
+                                <h4>Consejos para Manejar</h4>
+                                <p>Aprende técnicas de respiración controlada y practícalas diariamente.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Herramientas Interactivas -->
+            <section class="interactive-tools section scroll-animation">
+                <div class="container">
+                    <h2 class="section-title">Herramientas Interactivas</h2>
+                    <div class="tools-container">
+                        <div class="tool-card feature-card">
+                            <div class="tool-header">
+                                <div class="tool-icon feature-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3 class="feature-title">Rastreador de Síntomas</h3>
+                            </div>
+                            <div class="symptom-tracker">
+                                <div class="tracker-item">
+                                    <label>Nivel de Ansiedad</label>
+                                    <input type="range" class="symptom-slider" min="0" max="10" value="5">
+                                    <div class="slider-value">5</div>
+                                </div>
+                                <div class="tracker-item">
+                                    <label>Calidad del Sueño</label>
+                                    <input type="range" class="symptom-slider" min="0" max="10" value="5">
+                                    <div class="slider-value">5</div>
+                                </div>
+                                <div class="tracker-item">
+                                    <label>Nivel de Energía</label>
+                                    <input type="range" class="symptom-slider" min="0" max="10" value="5">
+                                    <div class="slider-value">5</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tool-card feature-card">
+                            <div class="tool-header">
+                                <div class="tool-icon feature-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <h3 class="feature-title">Planificador de Actividades</h3>
+                            </div>
+                            <div class="activity-planner">
+                                <div class="activity-input">
+                                    <input type="text" placeholder="Nueva actividad">
+                                    <select>
+                                        <option>Baja Intensidad</option>
+                                        <option>Media Intensidad</option>
+                                        <option>Alta Intensidad</option>
+                                    </select>
+                                    <button class="btn">Agregar</button>
+                                </div>
+                                <div class="activity-list">
+                                    <!-- Las actividades se agregarán dinámicamente -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Recursos Educativos -->
+            <section class="educational-resources section scroll-animation">
+                <div class="container">
+                    <h2 class="section-title">Recursos Educativos</h2>
+                    <div class="resources-container">
+                        <div class="resource-category">
+                            <h3 class="feature-title">Artículos Científicos</h3>
+                            <div class="article-list">
+                                <div class="article-card">
+                                    <div class="article-info">
+                                        <h4>Neurobiología de la Ansiedad</h4>
+                                        <p>Un análisis detallado de los mecanismos cerebrales involucrados en la ansiedad.</p>
+                                        <div class="article-meta">
+                                            <span>Autor: Dr. Juan Pérez</span>
+                                            <span>Publicado: 2024</span>
+                                        </div>
+                                    </div>
+                                    <a href="https://www.nimh.nih.gov/health/publications/espanol/trastornos-de-ansiedad" target="_blank" class="btn">Leer más</a>
+                                </div>
+                                <div class="article-card">
+                                    <div class="article-info">
+                                        <h4>Terapia Cognitivo-Conductual para Trastornos de Ansiedad</h4>
+                                        <p>Revisión de la eficacia de la TCC en el tratamiento de diferentes tipos de ansiedad.</p>
+                                        <div class="article-meta">
+                                            <span>Autor: Dra. María González</span>
+                                            <span>Publicado: 2023</span>
+                                        </div>
+                                    </div>
+                                    <a href="https://www.apa.org/topics/anxiety" target="_blank" class="btn">Leer más</a>
+                                </div>
+                                <div class="article-card">
+                                    <div class="article-info">
+                                        <h4>Avances en Farmacoterapia para la Ansiedad</h4>
+                                        <p>Estudio sobre los últimos tratamientos farmacológicos y su efectividad.</p>
+                                        <div class="article-meta">
+                                            <span>Autor: Dr. Carlos Rodríguez</span>
+                                            <span>Publicado: 2024</span>
+                                        </div>
+                                    </div>
+                                    <a href="https://medlineplus.gov/spanish/anxiety.html" target="_blank" class="btn">Leer más</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resource-category">
+                            <h3 class="feature-title">Infografías</h3>
+                            <div class="infographic-grid">
+                                <div class="infographic-card">
+                                    <img src="../assets/images/anxiety-cycle.jpg" alt="Ciclo de la Ansiedad">
+                                    <h4>El Ciclo de la Ansiedad</h4>
+                                    <p>Visualiza cómo se desarrolla y mantiene la ansiedad.</p>
+                                    <a href="../assets/downloads/ciclo-ansiedad.pdf" class="btn btn-sm" download>Descargar PDF</a>
+                                </div>
+                                <div class="infographic-card">
+                                    <img src="../assets/images/anxiety-techniques.jpg" alt="Técnicas de Manejo de Ansiedad">
+                                    <h4>Técnicas de Manejo de Ansiedad</h4>
+                                    <p>Estrategias prácticas para controlar los síntomas de ansiedad.</p>
+                                    <a href="../assets/downloads/tecnicas-ansiedad.pdf" class="btn btn-sm" download>Descargar PDF</a>
+                                </div>
+                                <div class="infographic-card">
+                                    <img src="../assets/images/anxiety-types.jpg" alt="Tipos de Trastornos de Ansiedad">
+                                    <h4>Tipos de Trastornos de Ansiedad</h4>
+                                    <p>Comparativa visual de los diferentes trastornos de ansiedad.</p>
+                                    <a href="../assets/downloads/tipos-ansiedad.pdf" class="btn btn-sm" download>Descargar PDF</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-category">
+                            <h3 class="feature-title">Libros Recomendados</h3>
+                            <div class="book-list">
+                                <div class="book-card">
+                                    <img src="../assets/images/book-anxiety-dare.jpg" alt="El Desafío de la Ansiedad">
+                                    <div class="book-info">
+                                        <h4>El Desafío de la Ansiedad</h4>
+                                        <p>Autor: Barry McDonagh</p>
+                                        <p>Una guía práctica para superar la ansiedad y los ataques de pánico.</p>
+                                        <a href="https://www.amazon.es/" target="_blank" class="btn btn-sm">Ver en Amazon</a>
+                                    </div>
+                                </div>
+                                <div class="book-card">
+                                    <img src="../assets/images/book-anxiety-free.jpg" alt="Libre de Ansiedad">
+                                    <div class="book-info">
+                                        <h4>Libre de Ansiedad</h4>
+                                        <p>Autor: Robert L. Leahy</p>
+                                        <p>Estrategias basadas en la terapia cognitivo-conductual para manejar la ansiedad.</p>
+                                        <a href="https://www.amazon.es/" target="_blank" class="btn btn-sm">Ver en Amazon</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Apoyo Profesional -->
+            <section class="professional-support section scroll-animation">
+                <div class="container">
+                    <h2 class="section-title">Apoyo Profesional</h2>
+                    <div class="support-container">
+                        <div class="support-card feature-card">
+                            <div class="support-header">
+                                <div class="support-icon feature-icon">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <h3 class="feature-title">Encuentra un Terapeuta</h3>
+                            </div>
+                            <div class="therapist-search">
+                                <input type="text" placeholder="Buscar por especialidad o ubicación">
+                                <button class="btn">Buscar</button>
+                            </div>
+                            <div class="therapist-filters">
+                                <label>
+                                    <input type="checkbox"> TCC
+                                </label>
+                                <label>
+                                    <input type="checkbox"> Presencial
+                                </label>
+                                <label>
+                                    <input type="checkbox"> Online
+                                </label>
+                                <label>
+                                    <input type="checkbox"> Especialista en Ansiedad
+                                </label>
+                            </div>
+                            <div class="featured-therapists">
+                                <h4>Terapeutas Destacados</h4>
+                                <div class="therapist-cards">
+                                    <div class="therapist-profile">
+                                        <img src="../assets/images/therapist-1.jpg" alt="Dr. Ana Martínez">
+                                        <h5>Dra. Ana Martínez</h5>
+                                        <p>Especialista en TCC y Trastornos de Ansiedad</p>
+                                        <div class="therapist-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                            <span>(4.5)</span>
+                                        </div>
+                                        <a href="#" class="btn btn-sm">Ver Perfil</a>
+                                    </div>
+                                    <div class="therapist-profile">
+                                        <img src="../assets/images/therapist-2.jpg" alt="Dr. Luis Gómez">
+                                        <h5>Dr. Luis Gómez</h5>
+                                        <p>Psicólogo Clínico especializado en Ansiedad Social</p>
+                                        <div class="therapist-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <span>(5.0)</span>
+                                        </div>
+                                        <a href="#" class="btn btn-sm">Ver Perfil</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="support-card feature-card">
+                            <div class="support-header">
+                                <div class="support-icon feature-icon">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <h3 class="feature-title">Líneas de Ayuda</h3>
+                            </div>
+                            <div class="helpline-list">
+                                <div class="helpline-item">
+                                    <h4>Línea Nacional de Crisis</h4>
+                                    <p>800-123-4567</p>
+                                    <span>Disponible 24/7</span>
+                                    <a href="tel:8001234567" class="btn btn-sm"><i class="fas fa-phone"></i> Llamar Ahora</a>
+                                </div>
+                                <div class="helpline-item">
+                                    <h4>Apoyo Psicológico</h4>
+                                    <p>800-987-6543</p>
+                                    <span>Lunes a Viernes 9:00 - 18:00</span>
+                                    <a href="tel:8009876543" class="btn btn-sm"><i class="fas fa-phone"></i> Llamar Ahora</a>
+                                </div>
+                                <div class="helpline-item">
+                                    <h4>Chat de Apoyo Emocional</h4>
+                                    <p>www.apoyoemocional.org</p>
+                                    <span>Servicio de chat 24/7</span>
+                                    <a href="https://www.apoyoemocional.org" target="_blank" class="btn btn-sm"><i class="fas fa-comment"></i> Iniciar Chat</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="support-card feature-card">
+                            <div class="support-header">
+                                <div class="support-icon feature-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h3 class="feature-title">Grupos de Apoyo</h3>
+                            </div>
+                            <div class="support-group-list">
+                                <div class="support-group-item">
+                                    <h4>Grupo de Apoyo para Ansiedad</h4>
+                                    <p>Reuniones semanales para compartir experiencias y estrategias de afrontamiento.</p>
+                                    <div class="group-details">
+                                        <span><i class="fas fa-map-marker-alt"></i> Múltiples ubicaciones</span>
+                                        <span><i class="fas fa-calendar-alt"></i> Martes y Jueves</span>
+                                    </div>
+                                    <a href="#" class="btn btn-sm">Encontrar Grupo Cercano</a>
+                                </div>
+                                <div class="support-group-item">
+                                    <h4>Comunidad Online de Apoyo</h4>
+                                    <p>Foro moderado por profesionales donde puedes conectar con otras personas.</p>
+                                    <div class="group-details">
+                                        <span><i class="fas fa-globe"></i> Acceso 24/7</span>
+                                        <span><i class="fas fa-users"></i> +5,000 miembros</span>
+                                    </div>
+                                    <a href="foro.html" class="btn btn-sm">Unirse a la Comunidad</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <!-- Componentes de Autenticación -->
+    <div id="authComponentsContainer"></div>
+
+    <!-- Componente de Chatbot -->
+    <div id="chatbotComponentContainer"></div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span>Sensus</span>
+                    <p>Tu espacio seguro para el manejo de la ansiedad</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navegación</h4>
+                        <ul>
+                            <li><a href="../index.html">Inicio</a></li>
+                            <li><a href="anxiety-types.html">Tipos de Ansiedad</a></li>
+                            <li><a href="evaluation.html">Evaluación</a></li>
+                            <li><a href="therapeutic-help.html">Ayuda Terapéutica</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Recursos</h4>
+                        <ul>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="#">Preguntas Frecuentes</a></li>
+                            <li><a href="#">Testimonios</a></li>
+                            <li><a href="#">Recursos Gratuitos</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contacto</h4>
+                        <ul>
+                            <li><i class="fas fa-envelope"></i> sensusdes@gmail.com</li>
+                            <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                            <li><i class="fas fa-clock"></i> Lun-Vie: 9:00 - 18:00</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="https://instagram.com/sensus_des" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensus. Todos los derechos reservados.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="../database/config.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/init-auth.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/modern.js"></script>
+    
+    <!-- Script para el menú móvil -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Menú móvil
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const overlay = document.querySelector('.overlay');
+            
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    mobileNav.classList.toggle('active');
+                    overlay.classList.toggle('active');
+                    mobileMenuToggle.classList.toggle('active');
+                });
+            }
+            
+            if (overlay) {
+                overlay.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                    overlay.classList.remove('active');
+                    mobileMenuToggle.classList.remove('active');
+                });
+            }
+            
+            // Cambio de tema
+            const themeToggle = document.querySelector('.theme-toggle');
+            const body = document.body;
+            
+            // Verificar si hay una preferencia guardada
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-theme');
+                themeToggle.querySelector('i').classList.remove('fa-moon');
+                themeToggle.querySelector('i').classList.add('fa-sun');
+            }
+            
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function() {
+                    body.classList.toggle('dark-theme');
+                    
+                    const isDark = body.classList.contains('dark-theme');
+                    const icon = themeToggle.querySelector('i');
+                    
+                    if (isDark) {
+                        icon.classList.remove('fa-moon');
+                        icon.classList.add('fa-sun');
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        icon.classList.remove('fa-sun');
+                        icon.classList.add('fa-moon');
+                        localStorage.setItem('theme', 'light');
+                    }
+                });
+            }
+            
+            // Animaciones de scroll
+            const scrollElements = document.querySelectorAll('.scroll-animation');
+            
+            const elementInView = (el, percentageScroll = 100) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (
+                    elementTop <= (window.innerHeight || document.documentElement.clientHeight) * (percentageScroll / 100)
+                );
+            };
+            
+            const displayScrollElement = (element) => {
+                element.classList.add('scrolled');
+            };
+            
+            const hideScrollElement = (element) => {
+                element.classList.remove('scrolled');
+            };
+            
+            const handleScrollAnimation = () => {
+                scrollElements.forEach((el) => {
+                    if (elementInView(el, 100)) {
+                        displayScrollElement(el);
+                    }
+                    // Eliminamos la función que hace desaparecer los elementos al pasar el cursor
+                    // else {
+                    //     hideScrollElement(el);
+                    // }
+                });
+            };
+            
+            window.addEventListener('scroll', () => {
+                handleScrollAnimation();
+            });
+            
+            // Iniciar animaciones para elementos visibles al cargar
+            handleScrollAnimation();
+        });
+    </script>
+    <script src="../assets/js/auth-menu.js"></script>
+    <script>
+        // Cargar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar componentes de autenticación
+            fetch('../components/auth-forms.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('authComponentsContainer').innerHTML = html;
+                    // Inicializar autenticación después de cargar componentes
+                    if (typeof initAuth === 'function') {
+                        initAuth();
+                    }
+                });
+
+            // Cargar componente de chatbot
+            fetch('../components/chatbot.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('chatbotComponentContainer').innerHTML = html;
+                    // Inicializar chatbot después de cargar componente
+                    if (typeof initChatbot === 'function') {
+                        initChatbot();
+                    }
+                });
+        });
+    </script>
+</body>
+</html>

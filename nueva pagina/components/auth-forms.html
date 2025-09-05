@@ -1,0 +1,156 @@
+<!-- Componentes de autenticación para Sensus -->
+
+<!-- Modal de Login -->
+<div id="loginModal" class="auth-modal">
+    <div class="auth-modal-content">
+        <div class="auth-modal-header">
+            <h3>Iniciar Sesión</h3>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="auth-modal-body">
+            <div id="authMessages" class="auth-messages"></div>
+            
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                    <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                </div>
+                <button type="submit" class="auth-submit">Iniciar Sesión</button>
+            </form>
+            
+            <div class="auth-separator">
+                <span>o</span>
+            </div>
+            
+            <div class="social-login">
+                <button id="googleLoginBtn" class="social-btn google">
+                    <i class="fab fa-google"></i> Continuar con Google
+                </button>
+                <button class="social-btn facebook" disabled title="Próximamente">
+                    <i class="fab fa-facebook-f"></i> Continuar con Facebook
+                </button>
+            </div>
+            
+            <div class="auth-footer">
+                ¿No tienes cuenta? <a href="#" class="switch-auth" data-target="register">Regístrate</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Registro -->
+<div id="registerModal" class="auth-modal">
+    <div class="auth-modal-content">
+        <div class="auth-modal-header">
+            <h3>Crear Cuenta</h3>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="auth-modal-body">
+            <div id="registerMessages" class="auth-messages"></div>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="registerName">Nombre Completo</label>
+                    <input type="text" id="registerName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Contraseña</label>
+                    <input type="password" id="registerPassword" name="password" required>
+                    <div class="password-strength">
+                        <div class="strength-meter"></div>
+                        <span class="strength-text">Fuerza de contraseña</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPasswordConfirm">Confirmar Contraseña</label>
+                    <input type="password" id="registerPasswordConfirm" name="passwordConfirm" required>
+                </div>
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="termsCheck" name="terms" required>
+                    <label for="termsCheck">Acepto los <a href="#">Términos y Condiciones</a> y la <a href="#">Política de Privacidad</a></label>
+                </div>
+                <button type="submit" class="auth-submit">Crear Cuenta</button>
+            </form>
+            
+            <div class="auth-separator">
+                <span>o</span>
+            </div>
+            
+            <div class="social-login">
+                <button id="googleRegisterBtn" class="social-btn google">
+                    <i class="fab fa-google"></i> Registrarse con Google
+                </button>
+                <button class="social-btn facebook" disabled title="Próximamente">
+                    <i class="fab fa-facebook-f"></i> Registrarse con Facebook
+                </button>
+            </div>
+            
+            <div class="auth-footer">
+                ¿Ya tienes cuenta? <a href="#" class="switch-auth" data-target="login">Inicia Sesión</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Perfil de Usuario (visible solo cuando está autenticado) -->
+<div id="userProfile" class="user-profile user-content hidden">
+    <div class="user-header">
+        <div class="user-avatar">
+            <i class="fas fa-user-circle"></i>
+        </div>
+        <div class="user-info">
+            <h3 class="user-name">Nombre de Usuario</h3>
+            <p class="user-email">usuario@ejemplo.com</p>
+        </div>
+        <button id="logoutButton" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+        </button>
+    </div>
+    <div class="user-stats">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <div class="stat-info">
+                <h4>Tests Completados</h4>
+                <p class="stat-value">0</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-info">
+                <h4>Progreso</h4>
+                <p id="lastAnxietyTest" class="stat-value">Sin datos</p>
+            </div>
+        </div>
+    </div>
+    <div class="user-actions">
+        <a href="pages/evaluation.html" class="user-action-btn">
+            <i class="fas fa-clipboard-list"></i> Realizar Test
+        </a>
+        <a href="#" class="user-action-btn">
+            <i class="fas fa-cog"></i> Configuración
+        </a>
+    </div>
+</div>
+
+<!-- Botones de Autenticación (visibles solo cuando no está autenticado) -->
+<div class="auth-buttons">
+    <button id="loginBtn" class="auth-btn login-btn" data-target="loginModal">
+        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+    </button>
+    <button id="registerBtn" class="auth-btn register-btn" data-target="registerModal">
+        <i class="fas fa-user-plus"></i> Registrarse
+    </button>
+</div>

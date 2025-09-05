@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Artículo de blog - Sensus">
+    <meta name="keywords" content="ansiedad, salud mental, bienestar, blog, artículos, consejos, recursos">
+    <title>Artículo - Sensus</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/auth-menu.css">
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+    <link rel="stylesheet" href="../assets/css/modern.css">
+    <link rel="stylesheet" href="../assets/css/custom-color.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+    <style>
+        .article-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .article-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .article-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .article-categories {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        
+        .article-category {
+            background: var(--primary-color-light);
+            color: var(--primary-color);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .article-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .article-content h2 {
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .article-content h3 {
+            color: var(--primary-color);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .article-content ul, 
+        .article-content ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+        
+        .article-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .article-content blockquote {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1.5rem;
+            font-style: italic;
+            margin: 1.5rem 0;
+            color: #555;
+        }
+        
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 3rem 0;
+            padding: 1.5rem;
+            background: var(--primary-color-light);
+            border-radius: 10px;
+        }
+        
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .author-info h3 {
+            margin: 0 0 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .author-info p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .article-comments {
+            margin-top: 3rem;
+        }
+        
+        .article-comments h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .comment {
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .comment-date {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .comment-content {
+            color: #444;
+            line-height: 1.6;
+        }
+        
+        .comment-form {
+            margin-top: 2rem;
+        }
+        
+        .comment-form h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .comment-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .comment-form button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .comment-form button:hover {
+            background: var(--primary-color-dark);
+        }
+        
+        .related-articles {
+            margin-top: 4rem;
+        }
+        
+        .related-articles h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+        
+        .related-articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .related-article {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .related-article:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        
+        .related-article-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .related-article-content {
+            padding: 1.5rem;
+        }
+        
+        .related-article-title {
+            font-size: 1.2rem;
+            margin: 0 0 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .related-article-excerpt {
+            font-size: 0.95rem;
+            color: #555;
+            margin: 0 0 1rem;
+            line-height: 1.6;
+        }
+        
+        .related-article-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.85rem;
+        }
+        
+        .back-to-blog {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 2rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .back-to-blog:hover {
+            color: var(--primary-color-dark);
+        }
+        
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+        
+        .loading-spinner {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .article-container {
+                padding: 1.5rem;
+            }
+            
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .article-author {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .related-articles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <!-- Scripts de Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-storage-compat.js"></script>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../index.html">
+                        <span>Sensus</span>
+                    </a>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="../index.html" class="nav-item"><i class="fas fa-home"></i>Inicio</a>
+                    <a href="anxiety-types.html" class="nav-item"><i class="fas fa-brain"></i>Tipos de Ansiedad</a>
+                    <a href="evaluation.html" class="nav-item"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                    <a href="plan-personalizado.html" class="nav-item"><i class="fas fa-tasks"></i>Plan Personalizado</a>
+                    <a href="therapeutic-help.html" class="nav-item"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a>
+                    <a href="blog.html" class="nav-item active"><i class="fas fa-blog"></i>Blog</a>
+                    <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i>Contacto</a>
+                </div>
+                <div id="authMenuContainer" class="auth-menu-container">
+                    <!-- Los botones de autenticación del menú se cargarán dinámicamente con JavaScript -->
+                </div>
+                <button class="theme-toggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Menú móvil -->
+    <div class="mobile-nav">
+        <ul class="mobile-nav-links">
+            <li class="mobile-nav-item"><a href="../index.html"><i class="fas fa-home"></i>Inicio</a></li>
+            <li class="mobile-nav-item"><a href="anxiety-types.html"><i class="fas fa-brain"></i>Tipos de Ansiedad</a></li>
+            <li class="mobile-nav-item"><a href="evaluation.html"><i class="fas fa-clipboard-check"></i>Evaluación</a></li>
+            <li class="mobile-nav-item"><a href="plan-personalizado.html"><i class="fas fa-tasks"></i>Plan Personalizado</a></li>
+            <li class="mobile-nav-item"><a href="therapeutic-help.html"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a></li>
+            <li class="mobile-nav-item active"><a href="blog.html"><i class="fas fa-blog"></i>Blog</a></li>
+            <li class="mobile-nav-item"><a href="contact.html"><i class="fas fa-envelope"></i>Contacto</a></li>
+            <li class="mobile-nav-item mobile-auth-item" id="mobileAuthMenuContainer">
+                <!-- Los botones de autenticación móvil se cargarán dinámicamente con JavaScript -->
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Overlay para el menú móvil -->
+    <div class="overlay"></div>
+
+    <!-- Contenido Principal -->
+    <main class="section">
+        <div class="container">
+            <a href="blog.html" class="back-to-blog"><i class="fas fa-arrow-left"></i> Volver al Blog</a>
+            
+            <div id="articleContainer" class="article-container">
+                <!-- El contenido del artículo se cargará dinámicamente con JavaScript -->
+                <div class="loading-container">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <p>Cargando artículo...</p>
+                </div>
+            </div>
+            
+            <div class="related-articles">
+                <h2>Artículos Relacionados</h2>
+                <div id="relatedArticlesContainer" class="related-articles-grid">
+                    <!-- Los artículos relacionados se cargarán dinámicamente con JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sensus</h3>
+                    <p>Tu compañero en el camino hacia el bienestar emocional.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="anxiety-types.html">Tipos de Ansiedad</a></li>
+                        <li><a href="evaluation.html">Evaluación</a></li>
+                        <li><a href="therapeutic-help.html">Ayuda Terapéutica</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-envelope"></i> info@sensus.com</p>
+                    <p><i class="fas fa-phone"></i> +34 123 456 789</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Madrid, España</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Sensus. Todos los derechos reservados.</p>
+                <div class="footer-links">
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos de Servicio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Componentes de autenticación -->
+    <div id="authComponentsContainer"></div>
+    
+    <!-- Componente de chatbot -->
+    <div id="chatbotComponentContainer"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/init-auth.js"></script>
+    <script src="../assets/js/auth-menu.js"></script>
+    <script src="../assets/js/firebase-auth.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/modern.js"></script>
+    <script src="../assets/js/auth-menu.js"></script>
+    <script src="../assets/js/firebase-auth.js"></script>
+    <script src="../assets/js/blog-article.js"></script>
+    <script>
+        // Cargar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar componentes de autenticación
+            fetch('../components/auth-forms.html')
+                .then(response => response.text())
+                .then(html => {
+                    const authContainer = document.getElementById('authComponentsContainer');
+                    if (authContainer) {
+                        authContainer.innerHTML = html;
+                        // Inicializar autenticación después de cargar componentes
+                        if (typeof initAuth === 'function') {
+                            initAuth();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error cargando componentes de autenticación:', error));
+
+            // Cargar componente de chatbot
+            fetch('../components/chatbot.html')
+                .then(response => response.text())
+                .then(html => {
+                    const chatbotContainer = document.getElementById('chatbotComponentContainer');
+                    if (chatbotContainer) {
+                        chatbotContainer.innerHTML = html;
+                        // Inicializar chatbot después de cargar componente
+                        if (typeof initChatbot === 'function') {
+                            initChatbot();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error cargando componente de chatbot:', error));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- Fondo con gradiente suave -->
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e6d7f2" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#c4a1db" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Fondo -->
+  <rect width="800" height="600" fill="url(#bg-gradient)" rx="20" ry="20" />
+  
+  <!-- Profesional de apoyo -->
+  <g transform="translate(300, 300)">
+    <!-- Cuerpo -->
+    <ellipse cx="0" cy="0" rx="60" ry="40" fill="#a67bc5" />
+    <!-- Cabeza -->
+    <circle cx="0" cy="-70" r="35" fill="#f5e1ff" stroke="#a67bc5" stroke-width="2" />
+    <!-- Brazos extendidos en gesto de ayuda -->
+    <path d="M-50,-20 Q-90,20 -120,0" stroke="#a67bc5" stroke-width="8" fill="none" stroke-linecap="round" />
+    <path d="M50,-20 Q90,20 120,0" stroke="#a67bc5" stroke-width="8" fill="none" stroke-linecap="round" />
+    <!-- Piernas -->
+    <path d="M-30,30 Q-40,90 -60,120" stroke="#a67bc5" stroke-width="8" fill="none" stroke-linecap="round" />
+    <path d="M30,30 Q40,90 60,120" stroke="#a67bc5" stroke-width="8" fill="none" stroke-linecap="round" />
+    <!-- Estetoscopio o símbolo de ayuda -->
+    <path d="M0,-40 Q0,-20 -20,-10 Q-40,0 -20,10 Q0,20 20,10 Q40,0 20,-10 Q0,-20 0,-40" fill="none" stroke="#64b5f6" stroke-width="3" />
+  </g>
+  
+  <!-- Persona recibiendo ayuda (izquierda) -->
+  <g transform="translate(150, 320)">
+    <!-- Cuerpo -->
+    <ellipse cx="0" cy="0" rx="50" ry="30" fill="#64b5f6" />
+    <!-- Cabeza -->
+    <circle cx="0" cy="-60" r="30" fill="#e1f5fe" stroke="#64b5f6" stroke-width="2" />
+    <!-- Brazos -->
+    <path d="M-40,-20 Q-60,0 -40,30" stroke="#64b5f6" stroke-width="8" fill="none" stroke-linecap="round" />
+    <path d="M40,-20 Q80,0 120,0" stroke="#64b5f6" stroke-width="8" fill="none" stroke-linecap="round" />
+    <!-- Piernas -->
+    <path d="M-20,20 Q-30,70 -50,90" stroke="#64b5f6" stroke-width="8" fill="none" stroke-linecap="round" />
+    <path d="M20,20 Q30,70 50,90" stroke="#64b5f6" stroke-width="8" fill="none" stroke-linecap="round" />
+  </g>
+  
+  <!-- Persona recibiendo ayuda (derecha) -->
+  <g transform="translate(500, 320)">
+    <!-- Cuerpo -->
+    <ellipse cx="0" cy="0" rx="50" ry="30" fill="#64b5f6" />
+    <!-- Cabeza -->
+    <circle cx="0" cy="-60" r="30" fill="#e1f5fe" stroke="#64b5f6" stroke-width="2" />
+    <!-- Brazos -->
+    <path d="M-40,-20 Q-80,0 -120,0" stroke="#64b5f6" stroke-width="8" fill="none" stroke-linecap="round" />
+    <path d="M40,-20 Q60,0 40,30" stroke="#64b5f6" stroke-width="8" fill="none" stroke-linecap="round" />
+    <!-- Piernas -->
+    <path d="M-20,20 Q-30,70 -50,90" stroke="#64b5f6" stroke-width="8" fill="none" stroke-linecap="round" />
+    <path d="M20,20 Q30,70 50,90" stroke="#64b5f6" stroke-width="8" fill="none" stroke-linecap="round" />
+  </g>
+  
+  <!-- Símbolos de apoyo y conexión -->
+  <g>
+    <!-- Líneas de conexión -->
+    <path d="M180,260 Q300,200 420,260" fill="none" stroke="#a67bc5" stroke-width="3" stroke-dasharray="5,5" opacity="0.7" />
+    <path d="M380,260 Q300,200 620,260" fill="none" stroke="#a67bc5" stroke-width="3" stroke-dasharray="5,5" opacity="0.7" />
+    
+    <!-- Símbolos de corazón -->
+    <path d="M300,180 C280,160 250,160 230,180 C210,200 210,230 230,250 L300,320 L370,250 C390,230 390,200 370,180 C350,160 320,160 300,180 Z" fill="#e74c3c" opacity="0.6" />
+  </g>
+  
+  <!-- Texto -->
+  <text x="400" y="80" font-family="Poppins, sans-serif" font-size="28" fill="#2c3e50" text-anchor="middle" font-weight="bold">Equipo de Apoyo Profesional</text>
+  <text x="400" y="120" font-family="Poppins, sans-serif" font-size="18" fill="#6c757d" text-anchor="middle">Estamos aquí para ayudarte</text>
+</svg>

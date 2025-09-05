@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Evaluación de ansiedad basada en la escala de Hamilton - Sensus">
+    <meta name="keywords" content="ansiedad, evaluación, test de Hamilton, salud mental, bienestar">
+    <title>Evaluación de Ansiedad - Sensus</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+    <link rel="stylesheet" href="../assets/css/modern.css">
+    <link rel="stylesheet" href="../assets/css/custom-color.css">
+    <link rel="stylesheet" href="../assets/css/progress-tracker.css">
+    <link rel="stylesheet" href="../assets/css/auth-menu.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="index.html">
+                        <span>Sensus</span>
+                    </a>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="../index.html" class="nav-item"><i class="fas fa-home"></i>Inicio</a>
+                    <a href="anxiety-types.html" class="nav-item"><i class="fas fa-brain"></i>Tipos de Ansiedad</a>
+                    <a href="evaluation.html" class="nav-item active"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                    <a href="therapeutic-help.html" class="nav-item"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a>
+                    <a href="blog.html" class="nav-item"><i class="fas fa-blog"></i>Blog</a>
+                    <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i>Contacto</a>
+                </div>
+                <div id="authMenuContainer" class="auth-menu-container">
+                    <!-- Los botones de autenticación del menú se cargarán dinámicamente con JavaScript -->
+                </div>
+                <button class="theme-toggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Menú móvil -->
+    <div class="mobile-nav">
+        <ul class="mobile-nav-links">
+            <li class="mobile-nav-item"><a href="../index.html"><i class="fas fa-home"></i>Inicio</a></li>
+            <li class="mobile-nav-item"><a href="anxiety-types.html"><i class="fas fa-brain"></i>Tipos de Ansiedad</a></li>
+            <li class="mobile-nav-item active"><a href="evaluation.html"><i class="fas fa-clipboard-check"></i>Evaluación</a></li>
+            <li class="mobile-nav-item"><a href="therapeutic-help.html"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a></li>
+            <li class="mobile-nav-item"><a href="blog.html"><i class="fas fa-blog"></i>Blog</a></li>
+            <li class="mobile-nav-item"><a href="contact.html"><i class="fas fa-envelope"></i>Contacto</a></li>
+            <li class="mobile-nav-item mobile-auth-item" id="mobileAuthMenuContainer">
+                <!-- Los botones de autenticación móvil se cargarán dinámicamente con JavaScript -->
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Overlay para el menú móvil -->
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="section page-hero">
+        <div id="particles-evaluation" class="section-particles"></div>
+        <div class="container">
+            <h1 class="section-title">Evaluación de Ansiedad</h1>
+            <p class="section-subtitle">Realiza el test de Hamilton para evaluar tu nivel de ansiedad y recibir recomendaciones personalizadas</p>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="section evaluation-content">
+        <div class="container">
+            <!-- Tests Disponibles -->
+            <section class="tests-section scroll-animation">
+                <h2 class="section-title">Tests de Evaluación Disponibles</h2>
+                <p class="section-subtitle">Selecciona el test que mejor se adapte a tus necesidades para evaluar diferentes aspectos de la ansiedad</p>
+                
+                <div class="test-disclaimer">
+                    <p><i class="fas fa-exclamation-triangle"></i> <strong>Importante:</strong> Estos tests son solo herramientas de evaluación inicial y no reemplazan el diagnóstico de un profesional de la salud mental.</p>
+                </div>
+
+                <div class="test-categories category-filters">
+                    <button class="category-btn active" data-category="all">Todos los Tests</button>
+                    <button class="category-btn" data-category="general">Ansiedad General</button>
+                    <button class="category-btn" data-category="social">Ansiedad Social</button>
+                    <button class="category-btn" data-category="panic">Trastorno de Pánico</button>
+                </div>
+
+                <div class="tests-grid">
+                    <!-- Test de Hamilton -->
+                    <div class="test-card enhanced" data-category="general">
+                        <div class="test-badge">Recomendado</div>
+                        <div class="test-header">
+                            <div class="test-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h3>Test de Hamilton</h3>
+                            <span class="category-tag">Ansiedad General</span>
+                        </div>
+                        <div class="test-content">
+                            <p>Evalúa la severidad de la ansiedad general con 20 preguntas que cubren aspectos físicos y psicológicos.</p>
+                            <div class="test-benefits">
+                                <h4>Beneficios:</h4>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Evaluación completa de síntomas físicos y psicológicos</li>
+                                    <li><i class="fas fa-check"></i> Validado clínicamente a nivel internacional</li>
+                                    <li><i class="fas fa-check"></i> Resultados detallados con recomendaciones personalizadas</li>
+                                </ul>
+                            </div>
+                            <div class="test-details">
+                                <span><i class="fas fa-clock"></i> 10-15 minutos</span>
+                                <span><i class="fas fa-question-circle"></i> 20 preguntas</span>
+                                <span><i class="fas fa-chart-bar"></i> Resultados inmediatos</span>
+                            </div>
+                        </div>
+                        <div class="test-preview">
+                            <p>Ejemplo de pregunta:</p>
+                            <div class="preview-question">
+                                <p>"¿Con qué frecuencia experimentas tensión muscular o dificultad para relajarte?"</p>
+                            </div>
+                        </div>
+                        <div class="test-actions test-card-footer">
+                            <a href="hamilton-test.html" class="cta-button primary btn">
+                                Comenzar Test <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="cta-button secondary test-info-btn btn btn-outline" data-test="hamilton">
+                                <i class="fas fa-info-circle"></i> Más Información
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Test de Ansiedad Social -->
+                    <div class="test-card enhanced" data-category="social">
+                        <div class="test-header">
+                            <div class="test-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Test de Ansiedad Social</h3>
+                            <span class="category-tag">Ansiedad Social</span>
+                        </div>
+                        <div class="test-content">
+                            <p>Evalúa específicamente la ansiedad en situaciones sociales y el miedo a la evaluación negativa.</p>
+                            <div class="test-benefits">
+                                <h4>Beneficios:</h4>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Identifica patrones específicos de ansiedad social</li>
+                                    <li><i class="fas fa-check"></i> Evalúa el impacto en diferentes contextos sociales</li>
+                                    <li><i class="fas fa-check"></i> Sugiere estrategias específicas para situaciones sociales</li>
+                                </ul>
+                            </div>
+                            <div class="test-details">
+                                <span><i class="fas fa-clock"></i> 8-10 minutos</span>
+                                <span><i class="fas fa-question-circle"></i> 15 preguntas</span>
+                                <span><i class="fas fa-chart-bar"></i> Resultados inmediatos</span>
+                            </div>
+                        </div>
+                        <div class="test-preview">
+                            <p>Ejemplo de pregunta:</p>
+                            <div class="preview-question">
+                                <p>"¿Te sientes nervioso/a cuando debes hablar frente a un grupo de personas?"</p>
+                            </div>
+                        </div>
+                        <div class="test-actions test-card-footer">
+                            <a href="social-anxiety-test.html" class="cta-button primary btn">
+                                Comenzar Test <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="cta-button secondary test-info-btn btn btn-outline" data-test="social">
+                                <i class="fas fa-info-circle"></i> Más Información
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Test de Trastorno de Pánico -->
+                    <div class="test-card enhanced" data-category="panic">
+                        <div class="test-header">
+                            <div class="test-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3>Test de Trastorno de Pánico</h3>
+                            <span class="category-tag">Trastorno de Pánico</span>
+                        </div>
+                        <div class="test-content">
+                            <p>Evalúa la presencia e intensidad de síntomas relacionados con ataques de pánico.</p>
+                            <div class="test-benefits">
+                                <h4>Beneficios:</h4>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Identifica síntomas específicos de ataques de pánico</li>
+                                    <li><i class="fas fa-check"></i> Evalúa la frecuencia e intensidad de los episodios</li>
+                                    <li><i class="fas fa-check"></i> Proporciona técnicas de manejo para crisis agudas</li>
+                                </ul>
+                            </div>
+                            <div class="test-details">
+                                <span><i class="fas fa-clock"></i> 8-10 minutos</span>
+                                <span><i class="fas fa-question-circle"></i> 15 preguntas</span>
+                                <span><i class="fas fa-chart-bar"></i> Resultados inmediatos</span>
+                            </div>
+                        </div>
+                        <div class="test-preview">
+                            <p>Ejemplo de pregunta:</p>
+                            <div class="preview-question">
+                                <p>"¿Has experimentado episodios repentinos de miedo intenso sin una causa aparente?"</p>
+                            </div>
+                        </div>
+                        <div class="test-actions test-card-footer">
+                            <a href="panic-disorder-test.html" class="cta-button primary btn">
+                                Comenzar Test <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="cta-button secondary test-info-btn btn btn-outline" data-test="panic">
+                                <i class="fas fa-info-circle"></i> Más Información
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Test de Ansiedad por Separación -->
+                    <div class="test-card enhanced" data-category="separation">
+                        <div class="test-badge new-badge">Nuevo</div>
+                        <div class="test-header">
+                            <div class="test-icon">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <h3>Test de Ansiedad por Separación</h3>
+                            <span class="category-tag">Ansiedad por Separación</span>
+                        </div>
+                        <div class="test-content">
+                            <p>Evalúa el miedo o ansiedad excesiva relacionada con la separación de figuras de apego.</p>
+                            <div class="test-benefits">
+                                <h4>Beneficios:</h4>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Identifica patrones de apego y dependencia emocional</li>
+                                    <li><i class="fas fa-check"></i> Evalúa respuestas ante situaciones de separación</li>
+                                    <li><i class="fas fa-check"></i> Ofrece estrategias para desarrollar autonomía emocional</li>
+                                </ul>
+                            </div>
+                            <div class="test-details">
+                                <span><i class="fas fa-clock"></i> 8-10 minutos</span>
+                                <span><i class="fas fa-question-circle"></i> 12 preguntas</span>
+                                <span><i class="fas fa-chart-bar"></i> Resultados inmediatos</span>
+                            </div>
+                        </div>
+                        <div class="test-preview">
+                            <p>Ejemplo de pregunta:</p>
+                            <div class="preview-question">
+                                <p>"¿Sientes preocupación excesiva cuando te separas de personas importantes en tu vida?"</p>
+                            </div>
+                        </div>
+                        <div class="test-actions test-card-footer">
+                            <a href="separation-anxiety-test.html" class="cta-button primary btn">
+                                Comenzar Test <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="cta-button secondary test-info-btn btn btn-outline" data-test="separation">
+                                <i class="fas fa-info-circle"></i> Más Información
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Modal de información detallada -->
+                <div class="test-info-modal modal" id="testInfoModal">
+                    <div class="modal-content">
+                        <span class="close-modal">&times;</span>
+                        <div class="modal-body" id="testInfoContent">
+                            <!-- El contenido se cargará dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Formulario del Test -->
+            <form id="hamiltonForm" class="test-form scroll-animation" style="display: none;">
+                <div class="question-group">
+                    <h3><span class="question-number">1.</span> Estado de ánimo ansioso</h3>
+                    <p class="question-description">Preocupaciones, anticipación de lo peor, aprensión, irritabilidad.</p>
+                    <div class="options">
+                        <label class="option-label">
+                            <input type="radio" name="q1" value="0" required>
+                            <span class="option-text">Ausente</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q1" value="1" required>
+                            <span class="option-text">Leve</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q1" value="2" required>
+                            <span class="option-text">Moderado</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q1" value="3" required>
+                            <span class="option-text">Grave</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q1" value="4" required>
+                            <span class="option-text">Muy grave</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Preguntas 2-14 similares -->
+                <!-- ... (resto de preguntas) ... -->
+
+                <div class="form-submit">
+                    <button type="submit" class="cta-button primary submit-test-btn">
+                        Evaluar Resultados <i class="fas fa-clipboard-check"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Resultados del Test -->
+            <section id="testResults" class="section test-results scroll-animation" style="display: none;">
+                <h2 class="section-title">Resultados de tu Evaluación</h2>
+                <p class="section-subtitle">Análisis de tu nivel de ansiedad según la escala de Hamilton</p>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="totalScore">0</span>
+                        <span class="score-label">Puntos</span>
+                    </div>
+                </div>
+
+                <div class="result-interpretation">
+                    <h3><i class="fas fa-chart-pie"></i> Interpretación</h3>
+                    <p id="resultText"></p>
+                </div>
+
+                <div class="recommendations">
+                    <h3><i class="fas fa-lightbulb"></i> Recomendaciones</h3>
+                    <ul id="recommendationsList" class="recommendations-list"></ul>
+                </div>
+
+                <div class="next-steps">
+                    <h3><i class="fas fa-forward"></i> Próximos Pasos</h3>
+                    <p>Basado en tus resultados, te recomendamos:</p>
+                    <div class="feature-grid steps-grid">
+                        <div class="feature-card step-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h4 class="feature-title">Consulta Profesional</h4>
+                            <p class="feature-description">Programa una cita con un profesional de la salud mental.</p>
+                        </div>
+                        <div class="feature-card step-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h4 class="feature-title">Recursos Educativos</h4>
+                            <p class="feature-description">Explora nuestros recursos sobre manejo de la ansiedad.</p>
+                        </div>
+                        <div class="feature-card step-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h4 class="feature-title">Autocuidado</h4>
+                            <p class="feature-description">Implementa técnicas de relajación y mindfulness.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-container">
+                    <a href="therapeutic-help.html" class="cta-button primary">Explorar Opciones de Ayuda <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </section>
+
+            <!-- Nueva sección de Progreso -->
+            <section class="section progress-section scroll-animation">
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <h2 class="section-title">Tu Progreso</h2>
+                        <p class="section-subtitle">Mantén un registro de tu evolución</p>
+                    </div>
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                            <h3>Última Evaluación</h3>
+                            <p class="stat-number">15/56</p>
+                            <p class="stat-label">Ansiedad Moderada</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                            <h3>Próxima Evaluación</h3>
+                            <p class="stat-number">En 2 semanas</p>
+                            <p class="stat-label">Recomendado</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-arrow-down"></i></div>
+                            <h3>Mejora</h3>
+                            <p class="stat-number">-5 puntos</p>
+                            <p class="stat-label">Desde la última evaluación</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Historial de Evaluaciones -->
+            <section class="section history-section scroll-animation">
+                <h2 class="section-title">Historial de Evaluaciones</h2>
+                <p class="section-subtitle">Revisa tu progreso a lo largo del tiempo</p>
+                <div id="historyTimeline" class="history-timeline">
+                    <!-- El contenido se cargará dinámicamente desde la base de datos -->
+                    <div class="no-data-message" id="noHistoryMessage" style="display: none;">
+                        <i class="fas fa-history"></i>
+                        <p>Aún no tienes evaluaciones registradas. Completa un test para comenzar a ver tu progreso.</p>
+                    </div>
+                    <div class="login-prompt" id="historyLoginPrompt" style="display: none;">
+                        <i class="fas fa-user-lock"></i>
+                        <p>Inicia sesión para ver tu historial de evaluaciones y seguir tu progreso.</p>
+                        <button id="historyLoginBtn" class="cta-button primary">Iniciar Sesión</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Nueva sección de Recomendaciones Personalizadas -->
+            <section class="section personalized-recommendations scroll-animation">
+                <h2 class="section-title">Recomendaciones Personalizadas</h2>
+                <p class="section-subtitle">Recursos adaptados a tus necesidades específicas</p>
+                <div class="feature-grid recommendations-grid">
+                    <div class="feature-card recommendation-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="feature-title">Ejercicios de Respiración</h3>
+                        <p class="feature-description">Basado en tus síntomas de ansiedad física</p>
+                        <a href="#" class="cta-button secondary">Practicar Ahora</a>
+                    </div>
+                    
+                    <div class="feature-card recommendation-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="feature-title">Lecturas Recomendadas</h3>
+                        <p class="feature-description">Artículos sobre manejo de ansiedad social</p>
+                        <a href="#" class="cta-button secondary">Ver Artículos</a>
+                    </div>
+                    
+                    <div class="feature-card recommendation-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 class="feature-title">Videos de Ayuda</h3>
+                        <p class="feature-description">Técnicas de relajación para ansiedad</p>
+                        <a href="#" class="cta-button secondary">Ver Videos</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Seguimiento Diario -->
+            <section class="section tracking-section scroll-animation">
+                <h2 class="section-title">Seguimiento Diario</h2>
+                <p class="section-subtitle">Registra tu estado de ánimo y síntomas para un mejor seguimiento</p>
+                <div class="tracking-container">
+                    <div class="tracking-form" id="trackingForm">
+                        <h3><i class="fas fa-smile"></i> ¿Cómo te sientes hoy?</h3>
+                        <div class="mood-selector" id="moodSelector">
+                            <button class="mood-btn" data-mood="1">😊</button>
+                            <button class="mood-btn" data-mood="2">😐</button>
+                            <button class="mood-btn" data-mood="3">😔</button>
+                            <button class="mood-btn" data-mood="4">😢</button>
+                            <button class="mood-btn" data-mood="5">😡</button>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="dailyNotes" class="form-control" placeholder="¿Qué te gustaría compartir sobre tu día?"></textarea>
+                        </div>
+                        <button id="saveDailyTrackingBtn" class="cta-button primary">Guardar Registro</button>
+                    </div>
+                    <div class="tracking-stats">
+                        <h3><i class="fas fa-chart-bar"></i> Estadísticas de la Semana</h3>
+                        <div id="moodChart" class="mood-chart">
+                            <!-- El gráfico se generará dinámicamente -->
+                        </div>
+                        <div class="mood-summary" id="moodSummary">
+                            <!-- Resumen de estado de ánimo -->
+                        </div>
+                    </div>
+                </div>
+                <div class="login-prompt" id="trackingLoginPrompt" style="display: none;">
+                    <i class="fas fa-user-lock"></i>
+                    <p>Inicia sesión para registrar tu estado de ánimo diario y seguir tu progreso.</p>
+                    <button id="trackingLoginBtn" class="cta-button primary">Iniciar Sesión</button>
+                </div>
+            </section>
+
+            <!-- Sección de Objetivos de Tratamiento -->
+            <section class="section goals-section scroll-animation">
+                <h2 class="section-title">Objetivos de Tratamiento</h2>
+                <p class="section-subtitle">Seguimiento de tus metas terapéuticas</p>
+                <div class="goals-container">
+                    <div id="goalsList" class="goals-list">
+                        <!-- Los objetivos se cargarán dinámicamente desde la base de datos -->
+                    </div>
+                    
+                    <div class="add-goal-container">
+                        <h3><i class="fas fa-plus-circle"></i> Agregar Nuevo Objetivo</h3>
+                        <div class="add-goal-form">
+                            <input type="text" id="newGoalTitle" placeholder="Título del objetivo" class="form-control">
+                            <input type="date" id="newGoalDeadline" class="form-control">
+                            <button id="addGoalBtn" class="cta-button primary">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="no-data-message" id="noGoalsMessage" style="display: none;">
+                    <i class="fas fa-bullseye"></i>
+                    <p>Aún no tienes objetivos de tratamiento. Agrega uno para comenzar a seguir tu progreso.</p>
+                </div>
+                <div class="login-prompt" id="goalsLoginPrompt" style="display: none;">
+                    <i class="fas fa-user-lock"></i>
+                    <p>Inicia sesión para establecer y seguir tus objetivos de tratamiento.</p>
+                    <button id="goalsLoginBtn" class="cta-button primary">Iniciar Sesión</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <!-- Componentes de Autenticación -->
+    <div id="authComponentsContainer"></div>
+
+    <!-- Componente de Chatbot -->
+    <div id="chatbotComponentContainer"></div>
+    
+    <!-- Modales para el seguimiento de progreso -->
+    <div id="testDetailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Detalles de la Evaluación</h2>
+            <div class="test-details">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+    
+    <div id="compareTestsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Comparación de Evaluaciones</h2>
+            <div class="tests-comparison">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+    
+    <div id="goalModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Gestionar Objetivo</h2>
+            <div class="goal-form">
+                <div class="form-group">
+                    <label for="goalTitle">Título del Objetivo</label>
+                    <input type="text" id="goalTitle" class="form-control" placeholder="Ej: Reducir síntomas físicos">
+                </div>
+                <div class="form-group">
+                    <label for="goalDescription">Descripción</label>
+                    <textarea id="goalDescription" class="form-control" placeholder="Describe tu objetivo"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="goalDeadline">Fecha límite</label>
+                    <input type="date" id="goalDeadline" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="goalProgress">Progreso actual (%)</label>
+                    <input type="range" id="goalProgress" min="0" max="100" value="0" class="form-control">
+                    <span id="progressValue">0%</span>
+                </div>
+                <input type="hidden" id="goalId">
+                <button id="saveGoalBtn" class="cta-button primary">Guardar Objetivo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span>Sensus</span>
+                    <p>Tu espacio seguro para el manejo de la ansiedad</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navegación</h4>
+                        <ul>
+                            <li><a href="../index.html">Inicio</a></li>
+                            <li><a href="anxiety-types.html">Tipos de Ansiedad</a></li>
+                            <li><a href="evaluation.html">Evaluación</a></li>
+                            <li><a href="therapeutic-help.html">Ayuda Terapéutica</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Recursos</h4>
+                        <ul>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="#">Preguntas Frecuentes</a></li>
+                            <li><a href="#">Testimonios</a></li>
+                            <li><a href="#">Recursos Gratuitos</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contacto</h4>
+                        <ul>
+                            <li><i class="fas fa-envelope"></i> sensusdes@gmail.com</li>
+                            <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                            <li><i class="fas fa-clock"></i> Lun-Vie: 9:00 - 18:00</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="https://instagram.com/sensus_des" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensus. Todos los derechos reservados.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos de Uso</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sensus. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="../database/config.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/init-auth.js"></script>
+    <script src="../assets/js/auth-menu.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/modern.js"></script>
+    
+    <script>
+        // Script para el menú móvil
+        document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+            document.querySelector('.mobile-nav').classList.toggle('active');
+            document.querySelector('.overlay').classList.toggle('active');
+            this.classList.toggle('active');
+        });
+        
+        document.querySelector('.overlay').addEventListener('click', function() {
+            document.querySelector('.mobile-nav').classList.remove('active');
+            document.querySelector('.overlay').classList.remove('active');
+            document.getElementById('mobileMenuToggle').classList.remove('active');
+        });
+        
+        // Script para la animación de scroll
+        const scrollElements = document.querySelectorAll('.scroll-animation');
+        
+        const elementInView = (el, percentageScroll = 100) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return (elementTop <= (window.innerHeight * (percentageScroll/100)));
+        };
+        
+        const displayScrollElement = (element) => {
+            element.classList.add('scrolled');
+        };
+        
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el, 85)) {
+                    displayScrollElement(el);
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', () => {
+            handleScrollAnimation();
+        });
+        
+        // Trigger once on load
+        window.addEventListener('load', () => {
+            handleScrollAnimation();
+        });
+        
+        // Filtrado de tests por categoría
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const testCards = document.querySelectorAll('.test-card');
+            
+            // Función para filtrar tests
+            function filterTests(category) {
+                testCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Event listeners para botones de categoría
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Quitar clase active de todos los botones
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    // Añadir clase active al botón clickeado
+                    this.classList.add('active');
+                    // Filtrar tests
+                    filterTests(this.dataset.category);
+                });
+            });
+            
+            // Modal de información detallada
+            const infoButtons = document.querySelectorAll('.test-info-btn');
+            const modal = document.getElementById('testInfoModal');
+            const modalContent = document.getElementById('testInfoContent');
+            const closeModal = document.querySelector('.close-modal');
+            
+            // Información detallada para cada test
+            const testInfo = {
+                hamilton: {
+                    title: 'Test de Hamilton para Ansiedad',
+                    description: 'La Escala de Ansiedad de Hamilton (HAM-A) es una de las primeras escalas desarrolladas para medir la gravedad de los síntomas de ansiedad, y sigue siendo ampliamente utilizada en entornos clínicos y de investigación.',
+                    history: 'Desarrollada por Max Hamilton en 1959, esta escala ha sido validada en múltiples estudios y traducida a numerosos idiomas.',
+                    methodology: 'Consta de 14 ítems que evalúan tanto síntomas psíquicos (tensión, miedos) como somáticos (síntomas cardiovasculares, respiratorios, gastrointestinales) de la ansiedad.',
+                    interpretation: [
+                        '0-7: No hay ansiedad',
+                        '8-15: Ansiedad leve',
+                        '16-25: Ansiedad moderada',
+                        '26-56: Ansiedad grave'
+                    ],
+                    references: 'Hamilton, M. (1959). The assessment of anxiety states by rating. British Journal of Medical Psychology, 32, 50-55.'
+                },
+                social: {
+                    title: 'Test de Ansiedad Social',
+                    description: 'La Escala de Ansiedad Social de Liebowitz (LSAS) es un instrumento diseñado para evaluar el miedo y la evitación experimentados en situaciones sociales y de desempeño.',
+                    history: 'Desarrollada por el psiquiatra Michael Liebowitz en 1987, se ha convertido en una herramienta estándar para la evaluación de la ansiedad social.',
+                    methodology: 'Evalúa 24 situaciones, divididas en interacciones sociales y situaciones de desempeño, calificando cada una según el nivel de miedo y evitación.',
+                    interpretation: [
+                        '0-30: No hay ansiedad social',
+                        '31-60: Ansiedad social moderada',
+                        '61-90: Ansiedad social marcada',
+                        '91+: Ansiedad social grave'
+                    ],
+                    references: 'Liebowitz, M.R. (1987). Social Phobia. Modern Problems in Pharmacopsychiatry, 22, 141-173.'
+                },
+                panic: {
+                    title: 'Test de Trastorno de Pánico',
+                    description: 'La Escala de Gravedad del Trastorno de Pánico (PDSS) evalúa la frecuencia, angustia e interferencia funcional de los ataques de pánico.',
+                    history: 'Desarrollada por Shear et al. en 1997, esta escala se utiliza para medir la gravedad de los síntomas del trastorno de pánico y monitorear la respuesta al tratamiento.',
+                    methodology: 'Evalúa 7 dimensiones: frecuencia de ataques, angustia durante los ataques, ansiedad anticipatoria, evitación fóbica, evitación de sensaciones, interferencia laboral e interferencia social.',
+                    interpretation: [
+                        '0-3: No hay síntomas clínicamente significativos',
+                        '4-7: Síntomas leves',
+                        '8-14: Síntomas moderados',
+                        '15+: Síntomas graves'
+                    ],
+                    references: 'Shear, M.K., et al. (1997). Multicenter collaborative Panic Disorder Severity Scale. American Journal of Psychiatry, 154(11), 1571-1575.'
+                },
+                separation: {
+                    title: 'Test de Ansiedad por Separación',
+                    description: 'Esta evaluación mide el nivel de ansiedad experimentado ante la separación de figuras de apego importantes.',
+                    history: 'Basada en los criterios diagnósticos del DSM-5 para el Trastorno de Ansiedad por Separación, adaptada para su uso en adultos.',
+                    methodology: 'Evalúa reacciones emocionales, cognitivas y conductuales ante situaciones de separación real o anticipada de figuras de apego.',
+                    interpretation: [
+                        '0-15: Ansiedad por separación mínima',
+                        '16-30: Ansiedad por separación leve',
+                        '31-45: Ansiedad por separación moderada',
+                        '46+: Ansiedad por separación grave'
+                    ],
+                    references: 'American Psychiatric Association. (2013). Diagnostic and Statistical Manual of Mental Disorders (5th ed.).'
+                }
+            };
+            
+            // Función para abrir el modal con la información del test
+            function openTestInfoModal(testType) {
+                const info = testInfo[testType];
+                if (!info) return;
+                
+                let content = `
+                    <h2>${info.title}</h2>
+                    <div class="info-section">
+                        <h3><i class="fas fa-info-circle"></i> Descripción</h3>
+                        <p>${info.description}</p>
+                    </div>
+                    <div class="info-section">
+                        <h3><i class="fas fa-history"></i> Historia</h3>
+                        <p>${info.history}</p>
+                    </div>
+                    <div class="info-section">
+                        <h3><i class="fas fa-clipboard-list"></i> Metodología</h3>
+                        <p>${info.methodology}</p>
+                    </div>
+                    <div class="info-section">
+                        <h3><i class="fas fa-chart-pie"></i> Interpretación</h3>
+                        <ul class="interpretation-list">
+                            ${info.interpretation.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="info-section">
+                        <h3><i class="fas fa-book"></i> Referencias</h3>
+                        <p>${info.references}</p>
+                    </div>
+                `;
+                
+                modalContent.innerHTML = content;
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // Prevenir scroll
+            }
+            
+            // Event listeners para botones de información
+            infoButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    openTestInfoModal(this.dataset.test);
+                });
+            });
+            
+            // Cerrar modal
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Restaurar scroll
+            });
+            
+            // Cerrar modal al hacer clic fuera del contenido
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    </script>
+    <!-- Scripts para la página de evaluación -->
+    <script src="../assets/js/hamilton.js"></script>
+    <script src="../assets/js/social-anxiety.js"></script>
+    <script src="../assets/js/panic-disorder.js"></script>
+    <script src="../assets/js/progress-tracker.js"></script>
+    <script src="../assets/js/auth-menu.js"></script>
+    
+    <script>
+        // Cargar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar componentes de autenticación
+            fetch('../components/auth-forms.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('authComponentsContainer').innerHTML = html;
+                    // Inicializar autenticación después de cargar componentes
+                    if (typeof initAuth === 'function') {
+                        initAuth();
+                    }
+                });
+
+            // Cargar componente de chatbot
+            fetch('../components/chatbot.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('chatbotComponentContainer').innerHTML = html;
+                    // Inicializar chatbot después de cargar componente
+                    if (typeof initChatbot === 'function') {
+                        initChatbot();
+                    }
+                });
+                
+            // Inicializar el seguimiento de progreso
+            if (typeof initProgressTracker === 'function') {
+                initProgressTracker();
+            }
+        });
+    </script>
+</body>
+</html>

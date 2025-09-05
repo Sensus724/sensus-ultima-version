@@ -1,0 +1,123 @@
+/* Estilos para el plan personalizado */
+
+.plan-container {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    margin: 20px 0;
+    transition: all 0.3s ease;
+}
+
+.plan-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.plan-header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.plan-header h3 {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.plan-header p {
+    color: var(--text-color);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.plan-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.plan-info {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: var(--bg-light);
+    border-radius: 8px;
+}
+
+.plan-info span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.plan-info span i {
+    color: var(--primary-color);
+}
+
+.plan-activities {
+    padding: 15px;
+    background-color: var(--bg-light);
+    border-radius: 8px;
+}
+
+.plan-activities h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.plan-activities ul {
+    list-style: none;
+    padding: 0;
+}
+
+.plan-activities li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: var(--text-color);
+    line-height: 1.4;
+}
+
+.plan-activities li i {
+    color: var(--success-color);
+    margin-top: 3px;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .plan-container {
+        padding: 15px;
+    }
+    
+    .plan-header h3 {
+        font-size: 1.5rem;
+    }
+    
+    .plan-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .plan-container {
+        padding: 12px;
+    }
+    
+    .plan-header h3 {
+        font-size: 1.3rem;
+    }
+    
+    .plan-activities h4 {
+        font-size: 1.1rem;
+    }
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Conexión | Sensus</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/modern.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../assets/js/api-service.js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <span>Sensus</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html" class="nav-item"><i class="fas fa-home"></i>Inicio</a>
+                    <a href="evaluation.html" class="nav-item"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                    <a href="../index.html" class="nav-item"><i class="fas fa-arrow-left"></i>Volver</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main style="margin-top:120px;">
+        <div class="container">
+            <h1>Prueba de Conexión Frontend-Backend</h1>
+            <p>Esta página ejecuta automáticamente pruebas para verificar la conexión entre el frontend y el backend.</p>
+            
+            <div class="card" style="margin-top: 30px; padding: 20px;">
+                <h2>Instrucciones</h2>
+                <p>Los resultados de la prueba aparecerán en la esquina inferior derecha de la pantalla.</p>
+                <p>Si todas las pruebas son exitosas, verás indicadores verdes. Si hay problemas de conexión, verás indicadores rojos.</p>
+                
+                <div class="test-info" style="margin-top: 20px;">
+                    <h3>Pruebas realizadas:</h3>
+                    <ul>
+                        <li>Verificación de disponibilidad de servicios API</li>
+                        <li>Verificación de servicios individuales (Auth, Evaluation, TestResult)</li>
+                        <li>Prueba de conexión al backend mediante solicitud de evaluaciones</li>
+                    </ul>
+                </div>
+                
+                <div class="manual-test" style="margin-top: 30px;">
+                    <h3>Prueba manual</h3>
+                    <p>También puedes probar manualmente la conexión haciendo clic en el botón a continuación:</p>
+                    <button id="manualTestBtn" class="btn" style="background-color: #9351b7; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                        Ejecutar prueba manual
+                    </button>
+                    <div id="manualTestResult" style="margin-top: 15px; padding: 10px; border-radius: 5px; display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer" style="margin-top: 50px;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sensus</h3>
+                    <p>Tu compañero en el camino hacia el bienestar mental.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sensus. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../database/config.js"></script>
+    <script src="../assets/js/connection-test.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const manualTestBtn = document.getElementById('manualTestBtn');
+            const manualTestResult = document.getElementById('manualTestResult');
+            
+            manualTestBtn.addEventListener('click', function() {
+                manualTestResult.style.display = 'block';
+                manualTestResult.style.backgroundColor = '#f8f9fa';
+                manualTestResult.innerHTML = '<p>Ejecutando prueba...</p>';
+                
+                if (!window.apiService) {
+                    manualTestResult.style.backgroundColor = '#f8d7da';
+                    manualTestResult.innerHTML = '<p>Error: El servicio API no está disponible.</p>';
+                    return;
+                }
+                
+                window.apiService.evaluationService.getAllEvaluations()
+                    .then(response => {
+                        if (response && Array.isArray(response)) {
+                            manualTestResult.style.backgroundColor = '#d4edda';
+                            manualTestResult.innerHTML = `<p>Conexión exitosa. Se obtuvieron ${response.length} evaluaciones.</p>`;
+                        } else {
+                            manualTestResult.style.backgroundColor = '#f8d7da';
+                            manualTestResult.innerHTML = '<p>La respuesta del servidor no tiene el formato esperado.</p>';
+                        }
+                    })
+                    .catch(error => {
+                        manualTestResult.style.backgroundColor = '#f8d7da';
+                        manualTestResult.innerHTML = `<p>Error al conectar con el backend: ${error.message}</p>`;
+                    });
+            });
+        });
+    </script>
+</body>
+</html>

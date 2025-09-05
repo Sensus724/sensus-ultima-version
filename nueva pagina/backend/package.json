@@ -1,0 +1,37 @@
+{
+  "name": "sensus-backend",
+  "version": "1.0.0",
+  "description": "Backend para la aplicación Sensus",
+  "main": "server.js",
+  "engines": {
+    "node": "16"
+  },
+  "scripts": {
+    "start": "NODE_ENV=production node server.js",
+    "dev": "NODE_ENV=development nodemon server.js",
+    "deploy": "firebase deploy --only functions",
+    "serve": "firebase emulators:start --only functions",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "express",
+    "firebase",
+    "backend",
+    "api"
+  ],
+  "author": "Sensus Team",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "firebase-admin": "^11.5.0",
+    "firebase-functions": "^4.3.1",
+    "helmet": "^6.0.1",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "firebase-functions-test": "^3.1.0",
+    "nodemon": "^2.0.22"
+  }
+}

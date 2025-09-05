@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Plan personalizado basado en tu nivel de ansiedad - Sensus">
+    <meta name="keywords" content="ansiedad, plan personalizado, bienestar mental, meditación, mindfulness">
+    <title>Plan Personalizado - Sensus</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+    <link rel="stylesheet" href="../assets/css/modern.css">
+    <link rel="stylesheet" href="../assets/css/custom-color.css">
+    <link rel="stylesheet" href="../assets/css/plan-personalizado.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <!-- PWA -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#4a90e2">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../index.html">
+                        <span>Sensus</span>
+                    </a>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="../index.html" class="nav-item"><i class="fas fa-home"></i>Inicio</a>
+                    <a href="anxiety-types.html" class="nav-item"><i class="fas fa-brain"></i>Tipos de Ansiedad</a>
+                    <a href="evaluation.html" class="nav-item"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                    <a href="plan-personalizado.html" class="nav-item active"><i class="fas fa-tasks"></i>Plan Personalizado</a>
+                    <a href="therapeutic-help.html" class="nav-item"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a>
+                    <a href="blog.html" class="nav-item"><i class="fas fa-blog"></i>Blog</a>
+                    <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i>Contacto</a>
+                </div>
+                <div id="authMenuContainer" class="auth-menu-container">
+                    <!-- Los botones de autenticación del menú se cargarán dinámicamente con JavaScript -->
+                </div>
+                <button class="theme-toggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+        <div class="mobile-nav">
+            <div class="mobile-nav-header">
+                <span>Menú</span>
+                <button class="mobile-nav-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mobile-nav-links">
+                <a href="../index.html"><i class="fas fa-home"></i>Inicio</a>
+                <a href="anxiety-types.html"><i class="fas fa-brain"></i>Tipos de Ansiedad</a>
+                <a href="evaluation.html"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                <a href="therapeutic-help.html"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a>
+                <a href="blog.html"><i class="fas fa-blog"></i>Blog</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i>Contacto</a>
+                <a href="login.html" class="login-nav-item"><i class="fas fa-sign-in-alt"></i>Iniciar Sesión / Registro</a>
+            </div>
+        </div>
+        <div class="overlay"></div>
+    </header>
+
+    <div id="authComponentsContainer"></div>
+
+    <main>
+        <section class="section plan-section">
+            <div class="container">
+                <h2 class="section-title animate-on-scroll" data-animation="fadeInUp">Tu Plan Personalizado</h2>
+                <p class="section-description animate-on-scroll" data-animation="fadeInUp">Basado en los resultados de tu evaluación, hemos creado un plan adaptado a tus necesidades.</p>
+                
+                <div class="plan-container animate-on-scroll" data-animation="fadeInUp" id="plan-personalizado">
+                    <!-- El contenido del plan se cargará dinámicamente con JavaScript -->
+                </div>
+                
+                <div class="cta-container animate-on-scroll" data-animation="fadeInUp">
+                    <a href="evaluation.html" class="cta-button secondary">
+                        <i class="fas fa-clipboard-check"></i> Realizar nueva evaluación
+                    </a>
+                    <a href="therapeutic-help.html" class="cta-button primary">
+                        <i class="fas fa-hands-helping"></i> Explorar recursos adicionales
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section mood-tracker-section">
+            <div class="container">
+                <h2 class="section-title animate-on-scroll" data-animation="fadeInUp">Seguimiento de tu Estado de Ánimo</h2>
+                <p class="section-description animate-on-scroll" data-animation="fadeInUp">Registra cómo te sientes diariamente para monitorear tu progreso.</p>
+                
+                <div class="mood-tracker-container animate-on-scroll" data-animation="fadeInUp">
+                    <div class="mood-input-container">
+                        <h3>¿Cómo te sientes hoy?</h3>
+                        <div class="mood-select-container">
+                            <select id="mood-select" class="mood-select">
+                                <option value="" disabled selected>Selecciona tu estado de ánimo</option>
+                                <option value="1">Ansiedad muy alta</option>
+                                <option value="2">Ansiedad alta</option>
+                                <option value="3">Ansiedad moderada</option>
+                                <option value="4">Ansiedad baja</option>
+                                <option value="5">Sin ansiedad</option>
+                            </select>
+                            <button id="save-mood" class="cta-button primary">Guardar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mood-chart-container">
+                        <h3>Tu progreso</h3>
+                        <canvas id="mood-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sensus</h3>
+                    <p>Tu compañero en el camino hacia el bienestar mental.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="anxiety-types.html">Tipos de Ansiedad</a></li>
+                        <li><a href="evaluation.html">Evaluación</a></li>
+                        <li><a href="therapeutic-help.html">Ayuda Terapéutica</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>Email: sensusdes@gmail.com</p>
+                    <p>Instagram: <a href="https://instagram.com/sensus_des" target="_blank">@sensus_des</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sensus. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="chatbotComponentContainer"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/particles.min.js"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/init-auth.js"></script>
+    <script src="../assets/js/auth-menu.js"></script>
+    <script src="../assets/js/firebase-auth.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/modern.js"></script>
+    <script src="../assets/js/plan-personalizado.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Cargar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar componentes de autenticación
+            fetch('../components/auth-forms.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('authComponentsContainer').innerHTML = html;
+                    // Inicializar autenticación después de cargar componentes
+                    if (typeof initAuth === 'function') {
+                        initAuth();
+                    }
+                });
+
+            // Cargar componente de chatbot
+            fetch('../components/chatbot.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('chatbotComponentContainer').innerHTML = html;
+                    // Inicializar chatbot después de cargar componente
+                    if (typeof initChatbot === 'function') {
+                        initChatbot();
+                    }
+                });
+
+            // Mobile menu toggle
+            document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+                document.querySelector('.mobile-nav').classList.toggle('active');
+                document.querySelector('.overlay').classList.toggle('active');
+            });
+
+            // Cerrar menú móvil al hacer clic en overlay
+            document.querySelector('.overlay').addEventListener('click', function() {
+                document.querySelector('.mobile-nav').classList.remove('active');
+                document.querySelector('.overlay').classList.remove('active');
+            });
+
+            // Inicializar gráfico de estado de ánimo
+            inicializarGraficoMood();
+
+            // Manejar guardado de estado de ánimo
+            document.getElementById('save-mood').addEventListener('click', function() {
+                guardarEstadoAnimo();
+            });
+        });
+
+        // Función para inicializar el gráfico de estado de ánimo
+        function inicializarGraficoMood() {
+            const ctx = document.getElementById('mood-chart').getContext('2d');
+            
+            // Obtener datos guardados
+            const moodData = obtenerDatosMood();
+            
+            window.moodChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: moodData.fechas,
+                    datasets: [{
+                        label: 'Nivel de Ansiedad',
+                        data: moodData.valores,
+                        backgroundColor: 'rgba(74, 144, 226, 0.2)',
+                        borderColor: 'rgba(74, 144, 226, 1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        pointBackgroundColor: 'rgba(74, 144, 226, 1)',
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 1,
+                            max: 5,
+                            reverse: true,
+                            ticks: {
+                                stepSize: 1,
+                                callback: function(value) {
+                                    const labels = {
+                                        1: 'Muy alta',
+                                        2: 'Alta',
+                                        3: 'Moderada',
+                                        4: 'Baja',
+                                        5: 'Sin ansiedad'
+                                    };
+                                    return labels[value];
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const labels = {
+                                        1: 'Ansiedad muy alta',
+                                        2: 'Ansiedad alta',
+                                        3: 'Ansiedad moderada',
+                                        4: 'Ansiedad baja',
+                                        5: 'Sin ansiedad'
+                                    };
+                                    return labels[context.raw];
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Función para obtener datos de mood guardados
+        function obtenerDatosMood() {
+            const moodStorage = localStorage.getItem('mood_data');
+            if (moodStorage) {
+                return JSON.parse(moodStorage);
+            } else {
+                // Datos iniciales si no hay nada guardado
+                const hoy = new Date().toLocaleDateString();
+                return {
+                    fechas: [hoy],
+                    valores: [3] // Valor medio por defecto
+                };
+            }
+        }
+
+        // Función para guardar el estado de ánimo seleccionado
+        function guardarEstadoAnimo() {
+            const moodSelect = document.getElementById('mood-select');
+            const moodValue = parseInt(moodSelect.value);
+            
+            if (isNaN(moodValue)) {
+                alert('Por favor, selecciona tu estado de ánimo');
+                return;
+            }
+            
+            const hoy = new Date().toLocaleDateString();
+            const moodData = obtenerDatosMood();
+            
+            // Verificar si ya hay un registro para hoy
+            const indexHoy = moodData.fechas.indexOf(hoy);
+            if (indexHoy !== -1) {
+                // Actualizar el valor existente
+                moodData.valores[indexHoy] = moodValue;
+            } else {
+                // Agregar nuevo registro
+                moodData.fechas.push(hoy);
+                moodData.valores.push(moodValue);
+                
+                // Mantener solo los últimos 14 días
+                if (moodData.fechas.length > 14) {
+                    moodData.fechas.shift();
+                    moodData.valores.shift();
+                }
+            }
+            
+            // Guardar datos actualizados
+            localStorage.setItem('mood_data', JSON.stringify(moodData));
+            
+            // Actualizar gráfico
+            window.moodChart.data.labels = moodData.fechas;
+            window.moodChart.data.datasets[0].data = moodData.valores;
+            window.moodChart.update();
+            
+            // Mostrar confirmación
+            alert('¡Tu estado de ánimo ha sido guardado!');
+            moodSelect.value = '';
+        }
+
+        // Registrar Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(function(registration) {
+                        console.log('Service Worker registrado con éxito:', registration.scope);
+                    })
+                    .catch(function(error) {
+                        console.log('Error al registrar el Service Worker:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

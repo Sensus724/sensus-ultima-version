@@ -1,0 +1,155 @@
+/* Responsive CSS para Sensus */
+
+/* Móviles pequeños (<320px, ej. iPhone 5) */
+@media (max-width: 320px) {
+  body {
+    font-size: 14px;
+    padding: 5px;
+  }
+  .card {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  .section-title {
+    font-size: 1.5rem;
+  }
+  .nav-links a {
+    padding: 8px 5px;
+  }
+  .feature-card, .team-card, .testimonial-card {
+    padding: 10px;
+  }
+  .contact-form-container, .contact-info {
+    padding: 10px;
+  }
+  input, textarea, button {
+    padding: 8px;
+  }
+}
+
+/* Móviles estándar (321-480px, ej. iPhone SE) */
+@media (min-width: 321px) and (max-width: 480px) {
+  .flex-container {
+    flex-direction: column;
+  }
+  button {
+    width: 100%;
+    font-size: 16px;
+    min-height: 48px; /* Para touch según Apple HIG */
+  }
+  .feature-grid, .team-grid, .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-container {
+    flex-direction: column;
+  }
+  .contact-form-container, .contact-info {
+    width: 100%;
+  }
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+  .hero-content p {
+    font-size: 1rem;
+  }
+}
+
+/* Tablets (481-768px, ej. iPad Mini) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .flex-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .card {
+    width: 48%;
+  }
+  .feature-grid, .team-grid, .testimonial-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  .contact-container {
+    flex-direction: column;
+  }
+  .contact-form-container, .contact-info {
+    width: 100%;
+  }
+  button {
+    min-height: 48px; /* Para touch según Apple HIG */
+  }
+}
+
+/* Desktops pequeños (769-1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .card {
+    width: 32%;
+  }
+  .feature-grid, .team-grid, .testimonial-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .contact-container {
+    flex-direction: row;
+  }
+  .contact-form-container {
+    width: 60%;
+  }
+  .contact-info {
+    width: 35%;
+  }
+}
+
+/* Desktops grandes (>1025px, hasta 4K) */
+@media (min-width: 1025px) {
+  body {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .feature-grid, .team-grid, .testimonial-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .contact-container {
+    flex-direction: row;
+  }
+  .contact-form-container {
+    width: 60%;
+  }
+  .contact-info {
+    width: 35%;
+  }
+}
+
+/* Rotación (landscape) */
+@media (orientation: landscape) and (max-height: 480px) {
+  .hero {
+    height: 100vh;
+  }
+  .hero-content {
+    padding: 10px 0;
+  }
+  .section {
+    padding: 20px 0;
+  }
+}
+
+/* Galaxy Fold y dispositivos plegables */
+@media (max-aspect-ratio: 1/1) and (max-width: 280px) {
+  body {
+    font-size: 12px;
+    padding: 3px;
+  }
+  .nav-links a {
+    padding: 5px 3px;
+    font-size: 0.8rem;
+  }
+  .hero-content h1 {
+    font-size: 1.5rem;
+  }
+  .section-title {
+    font-size: 1.3rem;
+  }
+}

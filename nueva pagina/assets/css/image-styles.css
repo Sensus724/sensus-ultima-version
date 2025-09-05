@@ -1,0 +1,39 @@
+/* Estilos para las nuevas imágenes */
+
+.section-image-container {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+    width: 100%;
+}
+
+.section-image {
+    max-width: 80%;
+    height: auto;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.section-image:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+.footer-image {
+    max-width: 120px;
+    height: auto;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .section-image {
+        max-width: 95%;
+    }
+    
+    .footer-image {
+        max-width: 100px;
+    }
+}

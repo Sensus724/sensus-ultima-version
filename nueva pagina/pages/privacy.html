@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Política de Privacidad de Sensus - Cómo protegemos tus datos personales">
+    <meta name="keywords" content="política de privacidad, protección de datos, privacidad, datos personales, sensus">
+    <title>Política de Privacidad - Sensus</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+    <link rel="stylesheet" href="../assets/css/modern.css">
+    <link rel="stylesheet" href="../assets/css/custom-color.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../database/config.js"></script>
+    <style>
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--bg-color);
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .legal-content h2 {
+            color: var(--primary-color);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .legal-content h3 {
+            color: var(--text-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.4rem;
+        }
+        
+        .legal-content p, .legal-content ul, .legal-content ol {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .legal-content ul, .legal-content ol {
+            padding-left: 2rem;
+        }
+        
+        .legal-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .legal-content a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .legal-content a:hover {
+            text-decoration: underline;
+        }
+        
+        .legal-content .highlight {
+            background-color: rgba(74, 144, 226, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            margin: 1.5rem 0;
+        }
+        
+        .legal-content .last-updated {
+            font-style: italic;
+            color: var(--text-color-light);
+            margin-top: 2rem;
+            text-align: right;
+        }
+        
+        .legal-toc {
+            background-color: var(--bg-color-secondary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .legal-toc h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+        
+        .legal-toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .legal-toc li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .legal-toc a {
+            display: block;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .legal-toc a:hover {
+            padding-left: 0.5rem;
+            background-color: rgba(74, 144, 226, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../index.html">
+                        <span>Sensus</span>
+                    </a>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="../index.html" class="nav-item"><i class="fas fa-home"></i>Inicio</a>
+                    <a href="anxiety-types.html" class="nav-item"><i class="fas fa-brain"></i>Tipos de Ansiedad</a>
+                    <a href="evaluation.html" class="nav-item"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                    <a href="therapeutic-help.html" class="nav-item"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a>
+                    <a href="blog.html" class="nav-item"><i class="fas fa-blog"></i>Blog</a>
+                    <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i>Contacto</a>
+                    <a href="login.html" class="nav-item login-nav-item"><i class="fas fa-sign-in-alt"></i>Iniciar Sesión / Registro</a>
+                    <a href="privacy.html" class="nav-item terms-nav-item active"><i class="fas fa-file-contract"></i>Términos y Condiciones</a>
+                </div>
+                <div class="auth-container" id="authContainer">
+                    <!-- Los botones de autenticación se cargarán dinámicamente con JavaScript -->
+                </div>
+                <button class="theme-toggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Menú móvil -->
+    <div class="mobile-nav">
+        <ul class="mobile-nav-links">
+            <li class="mobile-nav-item"><a href="../index.html"><i class="fas fa-home"></i>Inicio</a></li>
+            <li class="mobile-nav-item"><a href="anxiety-types.html"><i class="fas fa-brain"></i>Tipos de Ansiedad</a></li>
+            <li class="mobile-nav-item"><a href="evaluation.html"><i class="fas fa-clipboard-check"></i>Evaluación</a></li>
+            <li class="mobile-nav-item"><a href="therapeutic-help.html"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a></li>
+            <li class="mobile-nav-item"><a href="blog.html"><i class="fas fa-blog"></i>Blog</a></li>
+            <li class="mobile-nav-item"><a href="contact.html"><i class="fas fa-envelope"></i>Contacto</a></li>
+            <li class="mobile-nav-item mobile-auth-item" id="mobileAuthItem">
+                <!-- Los botones de autenticación móvil se cargarán dinámicamente con JavaScript -->
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Overlay para el menú móvil -->
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="section page-hero">
+        <div id="particles-privacy" class="section-particles"></div>
+        <div class="container">
+            <h1 class="section-title">Política de Privacidad</h1>
+            <p class="section-subtitle">Cómo recopilamos, utilizamos y protegemos tu información personal</p>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="section">
+        <div class="container">
+            <div class="legal-content">
+                <div class="legal-toc">
+                    <h3>Contenido</h3>
+                    <ul>
+                        <li><a href="#introduccion">1. Introducción</a></li>
+                        <li><a href="#informacion-recopilada">2. Información que recopilamos</a></li>
+                        <li><a href="#uso-informacion">3. Cómo utilizamos tu información</a></li>
+                        <li><a href="#compartir-informacion">4. Cómo compartimos tu información</a></li>
+                        <li><a href="#derechos">5. Tus derechos</a></li>
+                        <li><a href="#seguridad">6. Seguridad de datos</a></li>
+                        <li><a href="#menores">7. Menores de edad</a></li>
+                        <li><a href="#cambios">8. Cambios en esta política</a></li>
+                        <li><a href="#contacto">9. Contacto</a></li>
+                    </ul>
+                    <div class="related-docs">
+                        <h4>Documentos relacionados:</h4>
+                        <p><a href="terms.html"><i class="fas fa-file-contract"></i> Términos y Condiciones</a></p>
+                    </div>
+                </div>
+                
+                <h2 id="introduccion">1. Introducción</h2>
+                <p>En Sensus, respetamos tu privacidad y nos comprometemos a proteger tus datos personales. Esta Política de Privacidad describe cómo recopilamos, utilizamos, procesamos y protegemos tu información personal cuando utilizas nuestra plataforma y servicios.</p>
+                
+                <p>Al utilizar nuestros servicios, aceptas las prácticas descritas en esta política. Te recomendamos leer detenidamente este documento para comprender nuestro enfoque respecto a tu información personal.</p>
+                
+                <div class="highlight">
+                    <p><strong>Importante:</strong> Sensus es una plataforma dedicada al bienestar mental y la gestión de la ansiedad. Debido a la naturaleza de nuestros servicios, podemos procesar información relacionada con tu salud mental, que se considera una categoría especial de datos personales. Tratamos esta información con el máximo cuidado y confidencialidad.</p>
+                </div>
+                
+                <h2 id="informacion-recopilada">2. Información que recopilamos</h2>
+                <p>Podemos recopilar los siguientes tipos de información:</p>
+                
+                <h3>2.1 Información que nos proporcionas</h3>
+                <ul>
+                    <li><strong>Información de registro:</strong> Cuando creas una cuenta, recopilamos tu nombre, dirección de correo electrónico y contraseña.</li>
+                    <li><strong>Información de perfil:</strong> Puedes proporcionar información adicional como edad, género y foto de perfil.</li>
+                    <li><strong>Información de salud:</strong> Respuestas a evaluaciones, cuestionarios sobre ansiedad, registros de síntomas y otra información relacionada con tu salud mental.</li>
+                    <li><strong>Comunicaciones:</strong> Contenido de mensajes, comentarios y otras comunicaciones que envías a través de nuestra plataforma.</li>
+                </ul>
+                
+                <h3>2.2 Información recopilada automáticamente</h3>
+                <ul>
+                    <li><strong>Información de uso:</strong> Cómo interactúas con nuestra plataforma, incluyendo páginas visitadas, tiempo de permanencia y acciones realizadas.</li>
+                    <li><strong>Información del dispositivo:</strong> Tipo de dispositivo, sistema operativo, navegador, dirección IP y configuración de idioma.</li>
+                    <li><strong>Cookies y tecnologías similares:</strong> Utilizamos cookies y tecnologías similares para mejorar tu experiencia, recordar tus preferencias y analizar el uso de nuestra plataforma.</li>
+                </ul>
+                
+                <h2 id="uso-informacion">3. Cómo utilizamos tu información</h2>
+                <p>Utilizamos tu información personal para los siguientes fines:</p>
+                
+                <ul>
+                    <li><strong>Proporcionar nuestros servicios:</strong> Crear y gestionar tu cuenta, personalizar tu experiencia y ofrecerte evaluaciones y recomendaciones adaptadas a tus necesidades.</li>
+                    <li><strong>Mejorar nuestros servicios:</strong> Analizar cómo utilizas nuestra plataforma para mejorar nuestras funcionalidades, desarrollar nuevos servicios y optimizar la experiencia del usuario.</li>
+                    <li><strong>Comunicarnos contigo:</strong> Enviarte notificaciones, actualizaciones, recordatorios y responder a tus consultas.</li>
+                    <li><strong>Investigación y análisis:</strong> Realizar estudios y análisis agregados para comprender mejor la ansiedad y mejorar nuestras intervenciones (siempre utilizando datos anonimizados).</li>
+                    <li><strong>Seguridad y protección:</strong> Detectar, prevenir y abordar problemas técnicos, fraudes o actividades ilegales.</li>
+                </ul>
+                
+                <h2 id="compartir-informacion">4. Cómo compartimos tu información</h2>
+                <p>Nos comprometemos a mantener la confidencialidad de tu información personal. Solo compartimos tu información en las siguientes circunstancias:</p>
+                
+                <ul>
+                    <li><strong>Proveedores de servicios:</strong> Trabajamos con empresas que nos ayudan a operar, mejorar y mantener nuestra plataforma (como proveedores de alojamiento, análisis y atención al cliente).</li>
+                    <li><strong>Cumplimiento legal:</strong> Cuando sea necesario para cumplir con una obligación legal, una orden judicial o proteger nuestros derechos legales.</li>
+                    <li><strong>Con tu consentimiento:</strong> Cuando nos hayas dado tu consentimiento explícito para compartir cierta información.</li>
+                </ul>
+                
+                <p>No vendemos ni alquilamos tu información personal a terceros con fines de marketing.</p>
+                
+                <h2 id="derechos">5. Tus derechos</h2>
+                <p>Dependiendo de tu ubicación, puedes tener los siguientes derechos respecto a tus datos personales:</p>
+                
+                <ul>
+                    <li><strong>Acceso:</strong> Derecho a solicitar una copia de tu información personal.</li>
+                    <li><strong>Rectificación:</strong> Derecho a corregir información inexacta o incompleta.</li>
+                    <li><strong>Eliminación:</strong> Derecho a solicitar la eliminación de tu información personal.</li>
+                    <li><strong>Restricción:</strong> Derecho a solicitar la limitación del procesamiento de tu información.</li>
+                    <li><strong>Portabilidad:</strong> Derecho a recibir tu información en un formato estructurado y transferirla a otro proveedor.</li>
+                    <li><strong>Objeción:</strong> Derecho a oponerte al procesamiento de tu información personal.</li>
+                </ul>
+                
+                <p>Para ejercer estos derechos, contáctanos a través de <a href="mailto:privacidad@sensus.com">privacidad@sensus.com</a>.</p>
+                
+                <h2 id="seguridad">6. Seguridad de datos</h2>
+                <p>Implementamos medidas técnicas y organizativas apropiadas para proteger tu información personal contra el acceso no autorizado, la pérdida accidental o la alteración. Estas medidas incluyen:</p>
+                
+                <ul>
+                    <li>Encriptación de datos sensibles</li>
+                    <li>Acceso restringido a la información personal</li>
+                    <li>Monitoreo y pruebas regulares de nuestros sistemas</li>
+                    <li>Formación en privacidad y seguridad para nuestro personal</li>
+                </ul>
+                
+                <p>Aunque nos esforzamos por proteger tu información, ningún método de transmisión por Internet o almacenamiento electrónico es 100% seguro. Por lo tanto, no podemos garantizar su seguridad absoluta.</p>
+                
+                <h2 id="menores">7. Menores de edad</h2>
+                <p>Nuestros servicios no están dirigidos a personas menores de 16 años. No recopilamos intencionadamente información personal de menores. Si eres padre o tutor y crees que tu hijo nos ha proporcionado información personal, contáctanos para que podamos tomar las medidas necesarias.</p>
+                
+                <h2 id="cambios">8. Cambios en esta política</h2>
+                <p>Podemos actualizar esta Política de Privacidad periódicamente para reflejar cambios en nuestras prácticas o por otros motivos operativos, legales o regulatorios. Te notificaremos cualquier cambio material publicando la nueva Política de Privacidad en esta página y, cuando sea apropiado, te enviaremos una notificación.</p>
+                
+                <p>Te recomendamos revisar esta política regularmente para estar informado sobre cómo protegemos tu información.</p>
+                
+                <h2 id="contacto">9. Contacto</h2>
+                <p>Si tienes preguntas, comentarios o inquietudes sobre esta Política de Privacidad o nuestras prácticas de datos, contáctanos a:</p>
+                
+                <p>
+                    Sensus<br>
+                    Atención: Delegado de Protección de Datos<br>
+                    Email: <a href="mailto:privacidad@sensus.com">privacidad@sensus.com</a><br>
+                    Dirección: Calle Principal 123, 28001 Madrid, España
+                </p>
+                
+                <p class="last-updated">Última actualización: 30 de agosto de 2023</p>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Contenedores para componentes dinámicos -->
+    <div id="authComponentsContainer"></div>
+    <div id="chatbotComponentContainer"></div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <h2>Sensus</h2>
+                <p>Tu camino hacia el bienestar emocional</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-links-column">
+                    <h3>Navegación</h3>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="anxiety-types.html">Tipos de Ansiedad</a></li>
+                        <li><a href="evaluation.html">Evaluación</a></li>
+                        <li><a href="therapeutic-help.html">Ayuda Terapéutica</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="terms.html">Términos y Condiciones</a></li>
+                        <li><a href="privacy.html">Política de Privacidad</a></li>
+                        <li><a href="#">Política de Cookies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@sensus.com</li>
+                        <li><i class="fas fa-phone"></i> +34 912 345 678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Madrid, España</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Sensus. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/init-auth.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/modern.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Cargar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar componentes de autenticación
+            fetch('../components/auth-forms.html')
+                .then(response => response.text())
+                .then(html => {
+                    const authContainer = document.getElementById('authComponentsContainer');
+                    if (authContainer) {
+                        authContainer.innerHTML = html;
+                        // Inicializar autenticación después de cargar componentes
+                        if (typeof initAuth === 'function') {
+                            initAuth();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error cargando componentes de autenticación:', error));
+
+            // Cargar componente de chatbot
+            fetch('../components/chatbot.html')
+                .then(response => response.text())
+                .then(html => {
+                    const chatbotContainer = document.getElementById('chatbotComponentContainer');
+                    if (chatbotContainer) {
+                        chatbotContainer.innerHTML = html;
+                        // Inicializar chatbot después de cargar componente
+                        if (typeof initChatbot === 'function') {
+                            initChatbot();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error cargando componente de chatbot:', error));
+            
+            // Inicializar partículas
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-privacy', {
+                    particles: {
+                        number: { value: 50, density: { enable: true, value_area: 800 } },
+                        color: { value: '#4a90e2' },
+                        shape: { type: 'circle' },
+                        opacity: { value: 0.5, random: false },
+                        size: { value: 3, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: '#4a90e2',
+                            opacity: 0.4,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 2,
+                            direction: 'none',
+                            random: false,
+                            straight: false,
+                            out_mode: 'out',
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: 'canvas',
+                        events: {
+                            onhover: { enable: true, mode: 'grab' },
+                            onclick: { enable: true, mode: 'push' },
+                            resize: true
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+            
+            // Añadir funcionalidad de scroll suave para los enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Fondo con gradiente suave -->
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e6d7f2" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#c4a1db" stop-opacity="0.3" />
+    </linearGradient>
+    
+    <!-- Gradiente para el cerebro -->
+    <linearGradient id="brain-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a67bc5" />
+      <stop offset="100%" stop-color="#8a63a8" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Fondo -->
+  <rect width="400" height="300" fill="url(#bg-gradient)" rx="20" ry="20" />
+  
+  <!-- Contorno de cabeza -->
+  <ellipse cx="200" cy="150" rx="120" ry="130" fill="none" stroke="#a67bc5" stroke-width="3" opacity="0.8" />
+  
+  <!-- Cerebro estilizado -->
+  <g transform="translate(200, 150) scale(0.8)">
+    <!-- Hemisferio izquierdo -->
+    <path d="M-60,-40 C-80,-60 -90,-20 -70,0 C-50,20 -60,40 -40,50 C-20,60 -10,40 0,50" fill="none" stroke="url(#brain-gradient)" stroke-width="8" stroke-linecap="round" />
+    <path d="M-60,-40 C-40,-60 -30,-40 -20,-50 C-10,-60 0,-50 0,-30" fill="none" stroke="url(#brain-gradient)" stroke-width="8" stroke-linecap="round" />
+    
+    <!-- Hemisferio derecho -->
+    <path d="M60,-40 C80,-60 90,-20 70,0 C50,20 60,40 40,50 C20,60 10,40 0,50" fill="none" stroke="url(#brain-gradient)" stroke-width="8" stroke-linecap="round" />
+    <path d="M60,-40 C40,-60 30,-40 20,-50 C10,-60 0,-50 0,-30" fill="none" stroke="url(#brain-gradient)" stroke-width="8" stroke-linecap="round" />
+  </g>
+  
+  <!-- Ondas de calma -->
+  <g>
+    <circle cx="200" cy="150" r="80" fill="none" stroke="#64b5f6" stroke-width="2" stroke-dasharray="5,5" opacity="0.5">
+      <animate attributeName="r" values="80;90;80" dur="4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.5;0.3;0.5" dur="4s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="200" cy="150" r="100" fill="none" stroke="#64b5f6" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.4">
+      <animate attributeName="r" values="100;110;100" dur="4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.4;0.2;0.4" dur="4s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="200" cy="150" r="120" fill="none" stroke="#64b5f6" stroke-width="1" stroke-dasharray="5,5" opacity="0.3">
+      <animate attributeName="r" values="120;130;120" dur="4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.3;0.1;0.3" dur="4s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  
+  <!-- Símbolos de equilibrio y calma -->
+  <g transform="translate(200, 150)">
+    <!-- Símbolo de yin yang simplificado -->
+    <circle cx="0" cy="0" r="30" fill="none" stroke="#2c3e50" stroke-width="2" />
+    <path d="M0,-30 A30,30 0 0,1 0,30 A15,15 0 0,0 0,0 A15,15 0 0,1 0,-30" fill="#2c3e50" />
+    <path d="M0,-30 A30,30 0 0,0 0,30 A15,15 0 0,1 0,0 A15,15 0 0,0 0,-30" fill="#f5e1ff" />
+    <circle cx="0" cy="-15" r="3" fill="#f5e1ff" />
+    <circle cx="0" cy="15" r="3" fill="#2c3e50" />
+  </g>
+  
+  <!-- Texto -->
+  <text x="200" y="40" font-family="Poppins, sans-serif" font-size="20" fill="#2c3e50" text-anchor="middle" font-weight="bold">Mente en Calma</text>
+  <text x="200" y="270" font-family="Poppins, sans-serif" font-size="14" fill="#6c757d" text-anchor="middle">Equilibrio y bienestar mental</text>
+</svg>

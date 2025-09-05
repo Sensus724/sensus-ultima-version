@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inicia sesión o regístrate en Sensus - Plataforma de ayuda para la ansiedad">
+    <meta name="keywords" content="login, registro, iniciar sesión, crear cuenta, ansiedad, salud mental">
+    <title>Iniciar Sesión - Sensus</title>
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/css/lineicons.css">
+    <link rel="stylesheet" href="../assets/css/tiny-slider.css">
+    <link rel="stylesheet" href="../assets/css/glightbox.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/trae-style.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+    <link rel="stylesheet" href="../assets/css/modern.css">
+    <link rel="stylesheet" href="../assets/css/custom-color.css">
+    <link rel="stylesheet" href="../assets/css/auth-menu.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../database/config.js"></script>
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --primary-dark: #3a56d4;
+            --primary-light: #6c8aff;
+            --secondary-color: #7209b7;
+            --accent-color: #f72585;
+            --text-dark: #2d3748;
+            --text-medium: #4a5568;
+            --text-light: #718096;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #22c55e;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        body.login-page {
+            background: linear-gradient(135deg, #f6f9fc 0%, #edf2f7 100%);
+            min-height: 100vh;
+        }
+        
+        /* Añadir un patrón sutil al fondo */
+        body.login-page::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234361ee' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: -1;
+        }
+        
+        .auth-page-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--bg-light);
+            background-image: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            background: #f1f5f9;
+            border-radius: 10px;
+            padding: 0.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .auth-tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            color: #64748b;
+        }
+        
+        .auth-tab.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+        }
+        
+        .auth-forms-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--bg-white);
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            padding: 2rem;
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .auth-forms-container:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* Estilos para los nuevos campos del formulario */
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #4a5568;
+            font-size: 16px;
+            transition: all 0.3s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234a5568' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+        }
+        
+        select:focus {
+            border-color: #4361ee;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+            outline: none;
+        }
+        
+        input[type="number"], input[type="tel"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #4a5568;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input[type="number"]:focus, input[type="tel"]:focus {
+            border-color: #4361ee;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+            outline: none;
+        }
+        
+        .auth-form-section {
+            display: none;
+        }
+        
+        .auth-form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .auth-form {
+            margin-top: 1rem;
+        }
+        
+        .auth-benefits {
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .benefits-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .benefit-item {
+            flex: 1 1 300px;
+            max-width: 350px;
+            background: var(--bg-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .benefit-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="login-page">
+    <!-- Navegación -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../index.html">
+                        <span>Sensus</span>
+                    </a>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="../index.html" class="nav-item"><i class="fas fa-home"></i>Inicio</a>
+                    <a href="anxiety-types.html" class="nav-item"><i class="fas fa-brain"></i>Tipos de Ansiedad</a>
+                    <a href="evaluation.html" class="nav-item"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                    <a href="therapeutic-help.html" class="nav-item"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a>
+                    <a href="blog.html" class="nav-item"><i class="fas fa-blog"></i>Blog</a>
+                    <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i>Contacto</a>
+                </div>
+                <div id="authMenuContainer" class="auth-menu-container">
+                    <!-- Los botones de autenticación del menú se cargarán dinámicamente con JavaScript -->
+                </div>
+                <button class="theme-toggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Menú móvil -->
+    <div class="mobile-nav">
+        <ul class="mobile-nav-links">
+            <li class="mobile-nav-item"><a href="../index.html"><i class="fas fa-home"></i>Inicio</a></li>
+            <li class="mobile-nav-item"><a href="anxiety-types.html"><i class="fas fa-brain"></i>Tipos de Ansiedad</a></li>
+            <li class="mobile-nav-item"><a href="evaluation.html"><i class="fas fa-clipboard-check"></i>Evaluación</a></li>
+            <li class="mobile-nav-item"><a href="therapeutic-help.html"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a></li>
+            <li class="mobile-nav-item"><a href="blog.html"><i class="fas fa-blog"></i>Blog</a></li>
+            <li class="mobile-nav-item"><a href="contact.html"><i class="fas fa-envelope"></i>Contacto</a></li>
+            <li class="mobile-nav-item mobile-auth-item" id="mobileAuthMenuContainer">
+                <!-- Los botones de autenticación móvil se cargarán dinámicamente con JavaScript -->
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Overlay para el menú móvil -->
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="section page-hero">
+        <div id="particles-auth" class="section-particles"></div>
+        <div class="container">
+            <h1 class="section-title">Accede a tu cuenta</h1>
+            <p class="section-subtitle">Inicia sesión o regístrate para acceder a todas las funcionalidades de Sensus</p>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="section">
+        <div class="auth-page-container">
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Iniciar Sesión</div>
+                <div class="auth-tab" data-tab="register">Registrarse</div>
+            </div>
+            
+            <div class="auth-forms-container">
+                <!-- Formulario de Login -->
+                <div class="auth-form-section active" id="login-section">
+                    <h2>Iniciar Sesión</h2>
+                    <p>Accede a tu cuenta para continuar tu camino hacia el bienestar</p>
+                    
+                    <div id="login-messages" class="auth-messages"></div>
+                    
+                    <form id="page-login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="page-login-email">Email</label>
+                            <input type="email" id="page-login-email" name="email" required class="modern-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="page-login-password">Contraseña</label>
+                            <input type="password" id="page-login-password" name="password" required class="modern-input">
+                            <a href="#" class="forgot-password gradient-text">¿Olvidaste tu contraseña?</a>
+                        </div>
+                        <button type="submit" class="auth-submit gradient-button">Iniciar Sesión</button>
+                    </form>
+                    
+                    <div class="auth-separator">
+                        <span>o</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button class="social-btn google pulse-animation" id="login-with-google">
+                            <i class="fab fa-google"></i> Continuar con Google
+                        </button>
+                        <button class="social-btn facebook" id="login-facebook">
+                            <i class="fab fa-facebook-f"></i> Continuar con Facebook
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Formulario de Registro -->
+                <div class="auth-form-section" id="register-section">
+                    <h2>Crear Cuenta</h2>
+                    <p>Únete a nuestra comunidad y comienza tu camino hacia el bienestar</p>
+                    
+                    <div id="register-messages" class="auth-messages"></div>
+                    
+                    <form id="page-register-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="page-register-name">Nombre Completo</label>
+                            <input type="text" id="page-register-name" name="name" required class="modern-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="page-register-age">Edad</label>
+                            <input type="number" id="page-register-age" name="age" min="18" max="100" required class="modern-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="page-register-gender">Género</label>
+                            <select id="page-register-gender" name="gender" required class="modern-input">
+                                <option value="">Selecciona una opción</option>
+                                <option value="masculino">Masculino</option>
+                                <option value="femenino">Femenino</option>
+                                <option value="otro">Otro</option>
+                                <option value="prefiero-no-decir">Prefiero no decir</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="page-register-phone">Teléfono (opcional)</label>
+                            <input type="tel" id="page-register-phone" name="phone" pattern="[0-9]{9,15}" placeholder="Ej: 612345678" class="modern-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="page-register-email">Email</label>
+                            <input type="email" id="page-register-email" name="email" required class="modern-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="page-register-password">Contraseña</label>
+                            <input type="password" id="page-register-password" name="password" required class="modern-input">
+                            <div class="password-strength">
+                                <div class="strength-meter"></div>
+                                <span class="strength-text">Fuerza de contraseña</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="page-register-password-confirm">Confirmar Contraseña</label>
+                            <input type="password" id="page-register-password-confirm" name="passwordConfirm" required class="modern-input">
+                        </div>
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="page-terms-check" name="terms" required>
+                            <label for="page-terms-check">Acepto los <a href="terms.html" class="gradient-text">Términos y Condiciones</a> y la <a href="privacy.html" class="gradient-text">Política de Privacidad</a></label>
+                        </div>
+                        <button type="submit" class="auth-submit gradient-button">Crear Cuenta</button>
+                    </form>
+                    
+                    <div class="auth-separator">
+                        <span>o</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button class="social-btn google pulse-animation" id="register-with-google">
+                            <i class="fab fa-google"></i> Registrarse con Google
+                        </button>
+                        <button class="social-btn facebook" id="register-with-facebook">
+                            <i class="fab fa-facebook-f"></i> Registrarse con Facebook
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Beneficios de registrarse -->
+            <div class="auth-benefits">
+                <h2>Beneficios de unirte a Sensus</h2>
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>Evaluaciones Personalizadas</h3>
+                        <p>Accede a evaluaciones detalladas sobre tu nivel de ansiedad y recibe recomendaciones personalizadas.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>Seguimiento de Progreso</h3>
+                        <p>Mantén un registro de tu progreso a lo largo del tiempo y visualiza tus mejoras.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Comunidad de Apoyo</h3>
+                        <p>Conecta con otras personas que están pasando por situaciones similares y comparte experiencias.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Contenedores para componentes dinámicos -->
+    <div id="authComponentsContainer">
+        <div class="auth-form-container fade-in">
+            <div id="message" class="alert"></div>
+            
+            <!-- Formulario de Inicio de Sesión -->
+            <div id="login-form">
+                <h2>Iniciar Sesión</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Correo Electrónico</label>
+                        <input type="email" id="loginEmail" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <input type="password" id="loginPassword" placeholder="Tu contraseña" required>
+                    </div>
+                    <button type="submit" class="btn-trae btn-trae-primary gradient-button">Iniciar Sesión</button>
+                    
+                    <div class="divider">O continúa con</div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="btn-social btn-google pulse-animation" id="login-with-google">
+                            <i class="fab fa-google"></i> Continuar con Google
+                        </button>
+                        <button type="button" class="btn-social btn-facebook" id="login-with-facebook">
+                            <i class="fab fa-facebook-f"></i> Continuar con Facebook
+                        </button>
+                    </div>
+                </form>
+                <div class="toggle-forms">
+                    <p>¿No tienes una cuenta? <a id="show-register">Regístrate ahora</a></p>
+                </div>
+            </div>
+            
+            <!-- Formulario de Registro -->
+            <div id="register-form" style="display: none;">
+                <h2>Crear Cuenta</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Nombre Completo</label>
+                        <input type="text" id="registerName" placeholder="Tu nombre completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Correo Electrónico</label>
+                        <input type="email" id="registerEmail" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña</label>
+                        <input type="password" id="registerPassword" placeholder="Mínimo 6 caracteres" required>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: center;">
+                        <input type="checkbox" id="terms" required style="width: auto; margin-right: 10px;">
+                        <label for="terms" style="margin-bottom: 0;">Acepto los <a href="#">términos y condiciones</a></label>
+                    </div>
+                    
+                    <button type="submit" class="btn-trae btn-trae-primary gradient-button">Crear Cuenta</button>
+                    
+                    <div class="divider">O regístrate con</div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="btn-social btn-google" id="register-with-google">
+                            <i class="fab fa-google"></i> Registrarse con Google
+                        </button>
+                        <button type="button" class="btn-social btn-facebook">
+                            <i class="fab fa-facebook-f"></i> Registrarse con Facebook
+                        </button>
+                    </div>
+                </form>
+                <div class="toggle-forms">
+                    <p>¿Ya tienes una cuenta? <a id="show-login">Inicia Sesión</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="chatbotComponentContainer"></div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <h2>Sensus</h2>
+                <p>Tu camino hacia el bienestar emocional</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-links-column">
+                    <h3>Navegación</h3>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="anxiety-types.html">Tipos de Ansiedad</a></li>
+                        <li><a href="evaluation.html">Evaluación</a></li>
+                        <li><a href="therapeutic-help.html">Ayuda Terapéutica</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="terms.html">Términos y Condiciones</a></li>
+                        <li><a href="privacy.html">Política de Privacidad</a></li>
+                        <li><a href="#">Política de Cookies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@sensus.com</li>
+                        <li><i class="fas fa-phone"></i> +34 912 345 678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Madrid, España</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Sensus. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/init-auth.js"></script>
+    <script src="../assets/js/auth-menu.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/modern.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Script para conectar botones de Google -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Esperar a que Firebase esté inicializado
+            setTimeout(() => {
+                if (window.sensusAuth && window.sensusDB) {
+                    console.log('Firebase inicializado correctamente');
+                    
+                    // Botón de inicio de sesión con Google
+                    const loginWithGoogleBtns = document.querySelectorAll('#login-with-google');
+                    loginWithGoogleBtns.forEach(btn => {
+                        if (btn) {
+                            btn.addEventListener('click', function(e) {
+                                e.preventDefault();
+                                console.log('Iniciando sesión con Google');
+                                window.loginWithGoogle(window.sensusAuth, window.sensusDB, false); // false = login
+                            });
+                        }
+                    });
+                    
+                    // Botón de registro con Google
+                    const registerWithGoogleBtns = document.querySelectorAll('#register-with-google');
+                    registerWithGoogleBtns.forEach(btn => {
+                        if (btn) {
+                            btn.addEventListener('click', function(e) {
+                                e.preventDefault();
+                                console.log('Registrándose con Google');
+                                window.loginWithGoogle(window.sensusAuth, window.sensusDB, true); // true = register
+                            });
+                        }
+                    });
+                    
+                    // Verificar si hay resultado de redirección (para dispositivos móviles)
+                    window.sensusAuth.getRedirectResult().then((result) => {
+                        if (result.user) {
+                            console.log('Usuario ha iniciado sesión después de redirección:', result.user.email);
+                            
+                            // Verificar si era un registro o un inicio de sesión
+                            const isRegistering = sessionStorage.getItem('googleAuthIsRegistering') === 'true';
+                            console.log('Era un registro:', isRegistering);
+                            
+                            // Procesar el resultado
+                            window.handleGoogleAuthResult(result, window.sensusAuth, window.sensusDB, isRegistering);
+                        }
+                    }).catch((error) => {
+                        if (error.code !== 'auth/null-user') {
+                            console.error('Error en redirección:', error);
+                            window.handleAuthError(error);
+                        }
+                    });
+                } else {
+                    console.error('Firebase no se ha inicializado correctamente');
+                }
+            }, 1000);
+        });
+    </script>
+    <script>
+        // Cargar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar componentes de autenticación
+            fetch('../components/auth-forms.html')
+                .then(response => response.text())
+                .then(html => {
+                    const authContainer = document.getElementById('authComponentsContainer');
+                    if (authContainer) {
+                        authContainer.innerHTML = html;
+                        // Inicializar autenticación después de cargar componentes
+                        if (typeof initAuth === 'function') {
+                            initAuth();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error cargando componentes de autenticación:', error));
+
+            // Cargar componente de chatbot
+            fetch('../components/chatbot.html')
+                .then(response => response.text())
+                .then(html => {
+                    const chatbotContainer = document.getElementById('chatbotComponentContainer');
+                    if (chatbotContainer) {
+                        chatbotContainer.innerHTML = html;
+                        // Inicializar chatbot después de cargar componente
+                        if (typeof initChatbot === 'function') {
+                            initChatbot();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error cargando componente de chatbot:', error));
+            
+            // Inicializar partículas
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-auth', {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: '#4a90e2' },
+                        shape: { type: 'circle' },
+                        opacity: { value: 0.5, random: false },
+                        size: { value: 3, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: '#4a90e2',
+                            opacity: 0.4,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 2,
+                            direction: 'none',
+                            random: false,
+                            straight: false,
+                            out_mode: 'out',
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: 'canvas',
+                        events: {
+                            onhover: { enable: true, mode: 'grab' },
+                            onclick: { enable: true, mode: 'push' },
+                            resize: true
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+            
+            // Funcionalidad de pestañas
+            const tabs = document.querySelectorAll('.auth-tab');
+            const sections = document.querySelectorAll('.auth-form-section');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.dataset.tab;
+                    
+                    // Actualizar pestañas activas
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Mostrar sección correspondiente
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === `${target}-section`) {
+                            section.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Funcionalidad de formularios de la página
+            const pageLoginForm = document.getElementById('page-login-form');
+            const pageRegisterForm = document.getElementById('page-register-form');
+            
+            if (pageLoginForm) {
+                pageLoginForm.addEventListener('submit', e => {
+                    e.preventDefault();
+                    const email = pageLoginForm.email.value;
+                    const password = pageLoginForm.password.value;
+                    
+                    // Usar la función de login existente
+                    if (window.sensusAuth) {
+                        loginUser(window.sensusAuth, email, password);
+                    } else {
+                        showPageMessage('login', 'error', 'Error: No se pudo conectar con el servicio de autenticación');
+                    }
+                });
+            }
+            
+            if (pageRegisterForm) {
+                pageRegisterForm.addEventListener('submit', e => {
+                    e.preventDefault();
+                    const name = pageRegisterForm.name.value;
+                    const age = pageRegisterForm.age.value;
+                    const gender = pageRegisterForm.gender.value;
+                    const phone = pageRegisterForm.phone.value;
+                    const email = pageRegisterForm.email.value;
+                    const password = pageRegisterForm.password.value;
+                    const passwordConfirm = pageRegisterForm.passwordConfirm.value;
+                    
+                    // Validar campos obligatorios
+                    if (!name || !age || !gender || !email || !password || !passwordConfirm) {
+                        showPageMessage('register', 'error', 'Por favor, completa todos los campos obligatorios');
+                        return;
+                    }
+                    
+                    // Validar edad
+                    if (age < 18 || age > 100) {
+                        showPageMessage('register', 'error', 'La edad debe estar entre 18 y 100 años');
+                        return;
+                    }
+                    
+                    // Validar que las contraseñas coincidan
+                    if (password !== passwordConfirm) {
+                        showPageMessage('register', 'error', 'Las contraseñas no coinciden');
+                        return;
+                    }
+                    
+                    // Usar la función de registro existente
+                    if (window.sensusAuth && window.sensusDB) {
+                        registerUser(window.sensusAuth, window.sensusDB, name, email, password);
+                    } else {
+                        showPageMessage('register', 'error', 'Error: No se pudo conectar con el servicio de autenticación');
+                    }
+                });
+            }
+            
+            // Función para mostrar mensajes en los formularios de la página
+            window.showPageMessage = function(formType, type, message) {
+                const messagesContainer = document.getElementById(`${formType}-messages`);
+                if (messagesContainer) {
+                    messagesContainer.innerHTML = `<div class="auth-message ${type}">${message}</div>`;
+                    
+                    // Limpiar mensaje después de 5 segundos
+                    setTimeout(() => {
+                        messagesContainer.innerHTML = '';
+                    }, 5000);
+                }
+            };
+            
+            // Funcionalidad de medidor de fuerza de contraseña
+            const passwordInput = document.getElementById('page-register-password');
+            const strengthMeter = document.querySelector('.strength-meter');
+            const strengthText = document.querySelector('.strength-text');
+            
+            if (passwordInput && strengthMeter && strengthText) {
+                passwordInput.addEventListener('input', () => {
+                    const password = passwordInput.value;
+                    const strength = calculatePasswordStrength(password);
+                    
+                    // Actualizar medidor visual
+                    strengthMeter.style.width = `${strength}%`;
+                    
+                    // Actualizar color y texto
+                    if (strength < 30) {
+                        strengthMeter.style.backgroundColor = '#ff4d4d';
+                        strengthText.textContent = 'Débil';
+                    } else if (strength < 60) {
+                        strengthMeter.style.backgroundColor = '#ffa64d';
+                        strengthText.textContent = 'Moderada';
+                    } else {
+                        strengthMeter.style.backgroundColor = '#4CAF50';
+                        strengthText.textContent = 'Fuerte';
+                    }
+                });
+            }
+            
+            // Función para calcular la fuerza de la contraseña
+            function calculatePasswordStrength(password) {
+                let strength = 0;
+                
+                // Longitud
+                if (password.length > 6) strength += 20;
+                if (password.length > 10) strength += 10;
+                
+                // Complejidad
+                if (/[a-z]/.test(password)) strength += 10;
+                if (/[A-Z]/.test(password)) strength += 20;
+                if (/[0-9]/.test(password)) strength += 20;
+                if (/[^a-zA-Z0-9]/.test(password)) strength += 20;
+                
+                return Math.min(100, strength);
+            }
+        });
+    </script>
+</body>
+</html>

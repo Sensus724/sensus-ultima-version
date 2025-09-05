@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Términos y Condiciones de Sensus - Normas de uso de nuestra plataforma">
+    <meta name="keywords" content="términos y condiciones, condiciones de uso, términos legales, acuerdo de usuario, sensus">
+    <title>Términos y Condiciones - Sensus</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+    <link rel="stylesheet" href="../assets/css/modern.css">
+    <link rel="stylesheet" href="../assets/css/custom-color.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../database/config.js"></script>
+    <style>
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--bg-color);
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .legal-content h2 {
+            color: var(--primary-color);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .legal-content h3 {
+            color: var(--text-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.4rem;
+        }
+        
+        .legal-content p, .legal-content ul, .legal-content ol {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .legal-content ul, .legal-content ol {
+            padding-left: 2rem;
+        }
+        
+        .legal-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .legal-content a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .legal-content a:hover {
+            text-decoration: underline;
+        }
+        
+        .legal-content .highlight {
+            background-color: rgba(74, 144, 226, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            margin: 1.5rem 0;
+        }
+        
+        .legal-content .last-updated {
+            font-style: italic;
+            color: var(--text-color-light);
+            margin-top: 2rem;
+            text-align: right;
+        }
+        
+        .legal-toc {
+            background-color: var(--bg-color-secondary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .legal-toc h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+        
+        .legal-toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .legal-toc li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .legal-toc a {
+            display: block;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .legal-toc a:hover {
+            padding-left: 0.5rem;
+            background-color: rgba(74, 144, 226, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../index.html">
+                        <span>Sensus</span>
+                    </a>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="../index.html" class="nav-item"><i class="fas fa-home"></i>Inicio</a>
+                    <a href="anxiety-types.html" class="nav-item"><i class="fas fa-brain"></i>Tipos de Ansiedad</a>
+                    <a href="evaluation.html" class="nav-item"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                    <a href="therapeutic-help.html" class="nav-item"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a>
+                    <a href="blog.html" class="nav-item"><i class="fas fa-blog"></i>Blog</a>
+                    <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i>Contacto</a>
+                    <a href="login.html" class="nav-item login-nav-item"><i class="fas fa-sign-in-alt"></i>Iniciar Sesión / Registro</a>
+                    <a href="terms.html" class="nav-item terms-nav-item active"><i class="fas fa-file-contract"></i>Términos y Condiciones</a>
+                </div>
+                <div class="auth-container" id="authContainer">
+                    <!-- Los botones de autenticación se cargarán dinámicamente con JavaScript -->
+                </div>
+                <button class="theme-toggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Menú móvil -->
+    <div class="mobile-nav">
+        <ul class="mobile-nav-links">
+            <li class="mobile-nav-item"><a href="../index.html"><i class="fas fa-home"></i>Inicio</a></li>
+            <li class="mobile-nav-item"><a href="anxiety-types.html"><i class="fas fa-brain"></i>Tipos de Ansiedad</a></li>
+            <li class="mobile-nav-item"><a href="evaluation.html"><i class="fas fa-clipboard-check"></i>Evaluación</a></li>
+            <li class="mobile-nav-item"><a href="therapeutic-help.html"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a></li>
+            <li class="mobile-nav-item"><a href="blog.html"><i class="fas fa-blog"></i>Blog</a></li>
+            <li class="mobile-nav-item"><a href="contact.html"><i class="fas fa-envelope"></i>Contacto</a></li>
+            <li class="mobile-nav-item mobile-auth-item" id="mobileAuthItem">
+                <!-- Los botones de autenticación móvil se cargarán dinámicamente con JavaScript -->
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Overlay para el menú móvil -->
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="section page-hero">
+        <div id="particles-terms" class="section-particles"></div>
+        <div class="container">
+            <h1 class="section-title">Términos y Condiciones</h1>
+            <p class="section-subtitle">Acuerdo legal que rige el uso de nuestra plataforma</p>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="section">
+        <div class="container">
+            <div class="legal-content">
+                <div class="legal-toc">
+                    <h3>Contenido</h3>
+                    <ul>
+                        <li><a href="#introduccion">1. Introducción</a></li>
+                        <li><a href="#definiciones">2. Definiciones</a></li>
+                        <li><a href="#cuenta">3. Tu cuenta</a></li>
+                        <li><a href="#uso-servicios">4. Uso de nuestros servicios</a></li>
+                        <li><a href="#contenido-usuario">5. Contenido del usuario</a></li>
+                        <li><a href="#propiedad-intelectual">6. Propiedad intelectual</a></li>
+                        <li><a href="#limitacion-responsabilidad">7. Limitación de responsabilidad</a></li>
+                        <li><a href="#indemnizacion">8. Indemnización</a></li>
+                        <li><a href="#terminacion">9. Terminación</a></li>
+                        <li><a href="#modificaciones">10. Modificaciones</a></li>
+                        <li><a href="#ley-aplicable">11. Ley aplicable</a></li>
+                        <li><a href="#contacto">12. Contacto</a></li>
+                    </ul>
+                    <div class="related-docs">
+                        <h4>Documentos relacionados:</h4>
+                        <p><a href="privacy.html"><i class="fas fa-shield-alt"></i> Política de Privacidad</a></p>
+                    </div>
+                </div>
+                
+                <h2 id="introduccion">1. Introducción</h2>
+                <p>Bienvenido a Sensus. Estos Términos y Condiciones ("Términos") rigen tu acceso y uso de la plataforma Sensus, incluyendo nuestro sitio web, aplicaciones, servicios y herramientas (colectivamente, los "Servicios").</p>
+                
+                <p>Al acceder o utilizar nuestros Servicios, aceptas estar legalmente vinculado por estos Términos. Si no estás de acuerdo con estos Términos, no debes acceder ni utilizar nuestros Servicios.</p>
+                
+                <div class="highlight">
+                    <p><strong>Importante:</strong> Sensus proporciona información y herramientas relacionadas con la salud mental, específicamente sobre la ansiedad. Nuestros Servicios no sustituyen el consejo, diagnóstico o tratamiento médico profesional. Siempre debes consultar a un profesional de la salud calificado para cualquier problema médico.</p>
+                </div>
+                
+                <h2 id="definiciones">2. Definiciones</h2>
+                <p>En estos Términos:</p>
+                
+                <ul>
+                    <li><strong>"Sensus", "nosotros", "nos" o "nuestro"</strong> se refiere a la plataforma Sensus y su empresa matriz.</li>
+                    <li><strong>"Usuario", "tú" o "tu"</strong> se refiere a cualquier persona que acceda o utilice nuestros Servicios.</li>
+                    <li><strong>"Contenido"</strong> se refiere a cualquier información, texto, gráficos, fotos, videos, u otros materiales que aparecen en nuestros Servicios.</li>
+                    <li><strong>"Contenido del Usuario"</strong> se refiere a cualquier contenido que tú u otros usuarios proporcionan, publican o comparten a través de nuestros Servicios.</li>
+                </ul>
+                
+                <h2 id="cuenta">3. Tu cuenta</h2>
+                <h3>3.1 Creación de cuenta</h3>
+                <p>Para acceder a ciertas funciones de nuestros Servicios, deberás crear una cuenta. Al crear una cuenta, debes proporcionar información precisa y completa. Eres responsable de mantener la confidencialidad de tu contraseña y de todas las actividades que ocurran bajo tu cuenta.</p>
+                
+                <h3>3.2 Requisitos de edad</h3>
+                <p>Debes tener al menos 16 años para crear una cuenta y utilizar nuestros Servicios. Si tienes entre 16 y 18 años, debes tener el permiso de un padre o tutor legal para utilizar nuestros Servicios.</p>
+                
+                <h3>3.3 Seguridad de la cuenta</h3>
+                <p>Eres responsable de mantener la seguridad de tu cuenta. Debes notificarnos inmediatamente de cualquier uso no autorizado de tu cuenta o cualquier otra violación de seguridad.</p>
+                
+                <h2 id="uso-servicios">4. Uso de nuestros servicios</h2>
+                <h3>4.1 Uso permitido</h3>
+                <p>Puedes utilizar nuestros Servicios solo para fines legales y de acuerdo con estos Términos. Aceptas no utilizar nuestros Servicios:</p>
+                
+                <ul>
+                    <li>De manera que viole cualquier ley o regulación aplicable.</li>
+                    <li>Para explotar, dañar o intentar explotar o dañar a menores de cualquier manera.</li>
+                    <li>Para transmitir cualquier material que sea difamatorio, obsceno, ilegal, amenazante, acosador, invasivo de la privacidad de otra persona, o perjudicial de cualquier manera.</li>
+                    <li>Para hacerte pasar por Sensus, un empleado de Sensus, otro usuario o cualquier otra persona.</li>
+                    <li>Para participar en cualquier otra conducta que restrinja o inhiba el uso o disfrute de nuestros Servicios por parte de cualquier persona.</li>
+                </ul>
+                
+                <h3>4.2 Limitaciones médicas</h3>
+                <p>Nuestros Servicios proporcionan información general sobre la ansiedad y la salud mental. Esta información:</p>
+                
+                <ul>
+                    <li>No constituye consejo médico profesional.</li>
+                    <li>No establece una relación médico-paciente.</li>
+                    <li>No debe utilizarse para diagnosticar o tratar problemas de salud.</li>
+                    <li>No sustituye la consulta con profesionales de la salud calificados.</li>
+                </ul>
+                
+                <p>Siempre debes buscar el consejo de tu médico u otro proveedor de salud calificado con cualquier pregunta que puedas tener sobre una condición médica.</p>
+                
+                <h2 id="contenido-usuario">5. Contenido del usuario</h2>
+                <h3>5.1 Propiedad</h3>
+                <p>Mantienes todos los derechos de propiedad sobre tu Contenido de Usuario. Al publicar Contenido de Usuario en nuestros Servicios, nos otorgas una licencia mundial, no exclusiva, libre de regalías, transferible y sublicenciable para usar, reproducir, modificar, adaptar, publicar, traducir, crear trabajos derivados, distribuir y mostrar dicho contenido en cualquier medio y a través de cualquier forma de medios conocidos ahora o desarrollados en el futuro.</p>
+                
+                <h3>5.2 Responsabilidad</h3>
+                <p>Eres el único responsable de tu Contenido de Usuario y las consecuencias de publicarlo. Garantizas que:</p>
+                
+                <ul>
+                    <li>Posees o tienes los derechos necesarios para publicar el Contenido de Usuario.</li>
+                    <li>El Contenido de Usuario no infringe los derechos de terceros, incluidos los derechos de propiedad intelectual y privacidad.</li>
+                    <li>El Contenido de Usuario no viola ninguna ley o regulación aplicable.</li>
+                </ul>
+                
+                <h3>5.3 Monitoreo y eliminación</h3>
+                <p>Nos reservamos el derecho, pero no la obligación, de monitorear, editar o eliminar cualquier Contenido de Usuario que consideremos, a nuestra sola discreción, que viola estos Términos o que es de otra manera objetable.</p>
+                
+                <h2 id="propiedad-intelectual">6. Propiedad intelectual</h2>
+                <h3>6.1 Nuestro contenido</h3>
+                <p>A menos que se indique lo contrario, nuestros Servicios y todo el contenido, características y funcionalidad (incluyendo, pero no limitado a, toda la información, software, texto, imágenes, marcas, logotipos, diseños) son propiedad de Sensus o de nuestros licenciantes y están protegidos por leyes de propiedad intelectual.</p>
+                
+                <h3>6.2 Licencia limitada</h3>
+                <p>Te otorgamos una licencia limitada, no exclusiva, no transferible y revocable para acceder y utilizar nuestros Servicios para tu uso personal y no comercial, sujeto a estos Términos.</p>
+                
+                <h3>6.3 Restricciones</h3>
+                <p>No puedes:</p>
+                
+                <ul>
+                    <li>Modificar, descompilar, realizar ingeniería inversa o desensamblar cualquier parte de nuestros Servicios.</li>
+                    <li>Utilizar nuestros Servicios para desarrollar productos o servicios competitivos.</li>
+                    <li>Copiar, reproducir, distribuir, republicar, descargar, mostrar, publicar o transmitir cualquier parte de nuestros Servicios sin nuestro consentimiento previo por escrito.</li>
+                </ul>
+                
+                <h2 id="limitacion-responsabilidad">7. Limitación de responsabilidad</h2>
+                <p>En la medida permitida por la ley aplicable, Sensus y sus directores, empleados, socios, agentes, proveedores o afiliados no serán responsables por:</p>
+                
+                <ul>
+                    <li>Cualquier daño indirecto, incidental, especial, consecuente o punitivo, incluyendo, sin limitación, pérdida de beneficios, datos, uso, buena voluntad u otras pérdidas intangibles.</li>
+                    <li>Cualquier daño relacionado con el acceso, uso o incapacidad de acceder o utilizar los Servicios.</li>
+                    <li>Cualquier daño relacionado con la conducta o contenido de cualquier tercero en los Servicios.</li>
+                </ul>
+                
+                <p>Esta limitación se aplicará independientemente de la base legal de la reclamación y de si se nos ha informado de la posibilidad de tales daños.</p>
+                
+                <h2 id="indemnizacion">8. Indemnización</h2>
+                <p>Aceptas indemnizar, defender y mantener indemne a Sensus y a sus directores, empleados, socios, agentes, proveedores y afiliados de y contra cualquier reclamación, responsabilidad, daño, pérdida y gasto, incluyendo, sin limitación, honorarios legales razonables, que surjan de o estén relacionados de alguna manera con:</p>
+                
+                <ul>
+                    <li>Tu acceso o uso de nuestros Servicios.</li>
+                    <li>Tu violación de estos Términos.</li>
+                    <li>Tu violación de cualquier derecho de terceros, incluyendo, sin limitación, cualquier derecho de propiedad intelectual o privacidad.</li>
+                    <li>Tu Contenido de Usuario.</li>
+                </ul>
+                
+                <h2 id="terminacion">9. Terminación</h2>
+                <p>Podemos terminar o suspender tu acceso a nuestros Servicios inmediatamente, sin previo aviso o responsabilidad, por cualquier razón, incluyendo, sin limitación, si violas estos Términos.</p>
+                
+                <p>Tras la terminación, tu derecho a utilizar los Servicios cesará inmediatamente. Si deseas terminar tu cuenta, puedes simplemente dejar de utilizar nuestros Servicios o seguir las instrucciones para eliminar tu cuenta.</p>
+                
+                <h2 id="modificaciones">10. Modificaciones</h2>
+                <p>Nos reservamos el derecho, a nuestra sola discreción, de modificar o reemplazar estos Términos en cualquier momento. Si una revisión es material, proporcionaremos un aviso de al menos 30 días antes de que los nuevos términos entren en vigor. Lo que constituye un cambio material será determinado a nuestra sola discreción.</p>
+                
+                <p>Al continuar accediendo o utilizando nuestros Servicios después de que esas revisiones entren en vigor, aceptas estar vinculado por los términos revisados. Si no estás de acuerdo con los nuevos términos, debes dejar de utilizar los Servicios.</p>
+                
+                <h2 id="ley-aplicable">11. Ley aplicable</h2>
+                <p>Estos Términos se regirán e interpretarán de acuerdo con las leyes de España, sin tener en cuenta sus disposiciones sobre conflictos de leyes.</p>
+                
+                <p>Cualquier disputa legal que surja de o en relación con estos Términos estará sujeta a la jurisdicción exclusiva de los tribunales de Madrid, España.</p>
+                
+                <h2 id="contacto">12. Contacto</h2>
+                <p>Si tienes alguna pregunta sobre estos Términos, contáctanos a:</p>
+                
+                <p>
+                    Sensus<br>
+                    Atención: Departamento Legal<br>
+                    Email: <a href="mailto:legal@sensus.com">legal@sensus.com</a><br>
+                    Dirección: Calle Principal 123, 28001 Madrid, España
+                </p>
+                
+                <p class="last-updated">Última actualización: 30 de agosto de 2023</p>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Contenedores para componentes dinámicos -->
+    <div id="authComponentsContainer"></div>
+    <div id="chatbotComponentContainer"></div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <h2>Sensus</h2>
+                <p>Tu camino hacia el bienestar emocional</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-links-column">
+                    <h3>Navegación</h3>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="anxiety-types.html">Tipos de Ansiedad</a></li>
+                        <li><a href="evaluation.html">Evaluación</a></li>
+                        <li><a href="therapeutic-help.html">Ayuda Terapéutica</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="terms.html">Términos y Condiciones</a></li>
+                        <li><a href="privacy.html">Política de Privacidad</a></li>
+                        <li><a href="#">Política de Cookies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@sensus.com</li>
+                        <li><i class="fas fa-phone"></i> +34 912 345 678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Madrid, España</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Sensus. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/init-auth.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/modern.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Cargar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar componentes de autenticación
+            fetch('../components/auth-forms.html')
+                .then(response => response.text())
+                .then(html => {
+                    const authContainer = document.getElementById('authComponentsContainer');
+                    if (authContainer) {
+                        authContainer.innerHTML = html;
+                        // Inicializar autenticación después de cargar componentes
+                        if (typeof initAuth === 'function') {
+                            initAuth();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error cargando componentes de autenticación:', error));
+
+            // Cargar componente de chatbot
+            fetch('../components/chatbot.html')
+                .then(response => response.text())
+                .then(html => {
+                    const chatbotContainer = document.getElementById('chatbotComponentContainer');
+                    if (chatbotContainer) {
+                        chatbotContainer.innerHTML = html;
+                        // Inicializar chatbot después de cargar componente
+                        if (typeof initChatbot === 'function') {
+                            initChatbot();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error cargando componente de chatbot:', error));
+            
+            // Inicializar partículas
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-terms', {
+                    particles: {
+                        number: { value: 50, density: { enable: true, value_area: 800 } },
+                        color: { value: '#4a90e2' },
+                        shape: { type: 'circle' },
+                        opacity: { value: 0.5, random: false },
+                        size: { value: 3, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: '#4a90e2',
+                            opacity: 0.4,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 2,
+                            direction: 'none',
+                            random: false,
+                            straight: false,
+                            out_mode: 'out',
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: 'canvas',
+                        events: {
+                            onhover: { enable: true, mode: 'grab' },
+                            onclick: { enable: true, mode: 'push' },
+                            resize: true
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+            
+            // Añadir funcionalidad de scroll suave para los enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

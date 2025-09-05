@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacta con el equipo de Sensus para resolver tus dudas sobre ansiedad y salud mental">
+    <meta name="keywords" content="contacto, ayuda, ansiedad, salud mental, apoyo psicológico, sensus">
+    <title>Contacto - Sensus</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/auth-menu.css">
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+    <link rel="stylesheet" href="../assets/css/modern.css">
+    <link rel="stylesheet" href="../assets/css/custom-color.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+    <style>
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow-hover);
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 12px;
+            background: var(--bg-light);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-info-item:hover {
+            background: var(--primary-color-light);
+        }
+        
+        .contact-info-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-light);
+            border-radius: 50%;
+        }
+        
+        .contact-form-wrapper {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-form-wrapper:hover {
+            transform: translateY(-5px);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px var(--primary-color-light);
+            outline: none;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+    </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Componentes de autenticación (cargados dinámicamente) -->
+    <div id="authComponentsContainer"></div>
+    
+    <!-- Componente de chatbot (cargado dinámicamente) -->
+    <div id="chatbotComponentContainer"></div>
+    
+    <!-- Navegación -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../index.html">
+                        <span>Sensus</span>
+                    </a>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="../index.html" class="nav-item"><i class="fas fa-home"></i>Inicio</a>
+                    <a href="anxiety-types.html" class="nav-item"><i class="fas fa-brain"></i>Tipos de Ansiedad</a>
+                    <a href="evaluation.html" class="nav-item"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                    <a href="therapeutic-help.html" class="nav-item"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a>
+                    <a href="blog.html" class="nav-item"><i class="fas fa-blog"></i>Blog</a>
+                    <a href="contact.html" class="nav-item active"><i class="fas fa-envelope"></i>Contacto</a>
+                </div>
+                <div id="authMenuContainer" class="auth-menu-container">
+                    <!-- Los botones de autenticación del menú se cargarán dinámicamente con JavaScript -->
+                </div>
+                <button class="theme-toggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Menú móvil -->
+    <div class="mobile-nav">
+        <ul class="mobile-nav-links">
+            <li class="mobile-nav-item"><a href="../index.html"><i class="fas fa-home"></i>Inicio</a></li>
+            <li class="mobile-nav-item"><a href="anxiety-types.html"><i class="fas fa-brain"></i>Tipos de Ansiedad</a></li>
+            <li class="mobile-nav-item"><a href="evaluation.html"><i class="fas fa-clipboard-check"></i>Evaluación</a></li>
+            <li class="mobile-nav-item"><a href="therapeutic-help.html"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a></li>
+            <li class="mobile-nav-item"><a href="blog.html"><i class="fas fa-blog"></i>Blog</a></li>
+            <li class="mobile-nav-item active"><a href="contact.html"><i class="fas fa-envelope"></i>Contacto</a></li>
+            <li class="mobile-nav-item mobile-auth-item" id="mobileAuthMenuContainer">
+                <!-- Los botones de autenticación móvil se cargarán dinámicamente con JavaScript -->
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Overlay para el menú móvil -->
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="section page-hero">
+        <div id="particles-contacto" class="section-particles"></div>
+        <div class="container">
+            <h1 class="section-title">Contacto</h1>
+            <p class="section-subtitle">Estamos aquí para escucharte y apoyarte en tu camino hacia el bienestar</p>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="section">
+        <div class="container">
+            <div class="row">
+                <!-- Información de Contacto -->
+                <div class="col-md-5">
+                    <div class="contact-card scroll-animation">
+                        <h2 class="section-title">Información de Contacto</h2>
+                        <p class="section-subtitle">Estamos disponibles para ayudarte en lo que necesites</p>
+                        
+                        <div class="contact-info-list">
+                            <div class="contact-info-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>sensusdes@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <h4>Teléfono</h4>
+                                    <p>+1 (800) 123-4567</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h4>Horario de Atención</h4>
+                                    <p>Lunes a Viernes: 9:00 - 18:00</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>Ubicación</h4>
+                                    <p>Ciudad de México, México</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links" style="margin-top: 2rem;">
+                            <h4>Síguenos en Redes Sociales</h4>
+                            <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                                <a href="https://instagram.com/sensus_des" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                                <a href="#" target="_blank" class="social-icon"><i class="fab fa-facebook"></i></a>
+                                <a href="#" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
+                                <a href="#" target="_blank" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulario de Contacto -->
+                <div class="col-md-7">
+                    <div class="contact-form-wrapper scroll-animation">
+                        <h2 class="section-title">Envíanos un Mensaje</h2>
+                        <p class="section-subtitle">Completa el formulario y te responderemos lo antes posible</p>
+                        
+                        <form id="contact-form" class="contact-form">
+                            <div class="form-group">
+                                <label for="contact-nombre"><i class="fas fa-user"></i> Nombre Completo</label>
+                                <input type="text" id="contact-nombre" required maxlength="50" placeholder="Tu nombre completo">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-email"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                                <input type="email" id="contact-email" required maxlength="50" placeholder="tu.email@ejemplo.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-asunto"><i class="fas fa-tag"></i> Asunto</label>
+                                <input type="text" id="contact-asunto" required maxlength="100" placeholder="Asunto de tu mensaje">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-mensaje"><i class="fas fa-comment-dots"></i> Mensaje</label>
+                                <textarea id="contact-mensaje" required maxlength="500" placeholder="Escribe tu mensaje aquí..."></textarea>
+                            </div>
+                            
+                            <div class="form-group" style="display: flex; align-items: center;">
+                                <input type="checkbox" id="contact-privacy" required style="width: auto; margin-right: 10px;">
+                                <label for="contact-privacy" style="margin-bottom: 0;">Acepto la <a href="#" style="color: var(--primary-color);">política de privacidad</a></label>
+                            </div>
+                            
+                            <button type="submit" class="cta-button"><i class="fas fa-paper-plane"></i> Enviar Mensaje</button>
+                        </form>
+                        
+                        <div id="contact-success" style="display:none;text-align:center;margin-top:1rem;color:var(--success-color);font-weight:bold;">
+                            <i class="fas fa-check-circle"></i> ¡Mensaje enviado correctamente! Gracias por confiar en Sensus.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span>Sensus</span>
+                    <p>Tu espacio seguro para el manejo de la ansiedad</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navegación</h4>
+                        <ul>
+                            <li><a href="../index.html">Inicio</a></li>
+                            <li><a href="anxiety-types.html">Tipos de Ansiedad</a></li>
+                            <li><a href="evaluation.html">Evaluación</a></li>
+                            <li><a href="therapeutic-help.html">Ayuda Terapéutica</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Recursos</h4>
+                        <ul>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="#">Preguntas Frecuentes</a></li>
+                            <li><a href="#">Testimonios</a></li>
+                            <li><a href="#">Recursos Gratuitos</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contacto</h4>
+                        <ul>
+                            <li><i class="fas fa-envelope"></i> sensusdes@gmail.com</li>
+                            <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                            <li><i class="fas fa-clock"></i> Lun-Vie: 9:00 - 18:00</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="https://instagram.com/sensus_des" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensus. Todos los derechos reservados.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos de Uso</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sensus. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="../database/config.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/modern.js"></script>
+    <script src="../assets/js/auth-menu.js"></script>
+    <script>
+        // Inicializar partículas
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-contacto', {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: '#4a90e2' },
+                        shape: { type: 'circle' },
+                        opacity: { value: 0.5, random: false },
+                        size: { value: 3, random: true },
+                        line_linked: { enable: true, distance: 150, color: '#4a90e2', opacity: 0.4, width: 1 },
+                        move: { enable: true, speed: 2, direction: 'none', random: false, straight: false, out_mode: 'out', bounce: false }
+                    },
+                    interactivity: {
+                        detect_on: 'canvas',
+                        events: { onhover: { enable: true, mode: 'grab' }, onclick: { enable: true, mode: 'push' }, resize: true },
+                        modes: { grab: { distance: 140, line_linked: { opacity: 1 } }, push: { particles_nb: 4 } }
+                    },
+                    retina_detect: true
+                });
+            }
+            
+            // Formulario de contacto
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.onsubmit = function(e) {
+                    e.preventDefault();
+                    
+                    // Simulación de envío (aquí se podría integrar con un backend real)
+                    const submitButton = this.querySelector('button[type="submit"]');
+                    const originalText = submitButton.innerHTML;
+                    
+                    // Cambiar el texto del botón durante el envío
+                    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+                    submitButton.disabled = true;
+                    
+                    // Simular tiempo de procesamiento
+                    setTimeout(() => {
+                        // Mostrar mensaje de éxito
+                        document.getElementById('contact-success').style.display = 'block';
+                        
+                        // Restablecer formulario
+                        this.reset();
+                        
+                        // Restaurar botón
+                        submitButton.innerHTML = originalText;
+                        submitButton.disabled = false;
+                        
+                        // Ocultar mensaje después de un tiempo
+                        setTimeout(() => {
+                            document.getElementById('contact-success').style.display = 'none';
+                        }, 5000);
+                    }, 1500);
+                };
+            }
+            
+            // Cargar componentes de autenticación
+            fetch('../components/auth-forms.html')
+                .then(response => response.text())
+                .then(html => {
+                    const authContainer = document.getElementById('authComponentsContainer');
+                    if (authContainer) {
+                        authContainer.innerHTML = html;
+                        // Inicializar autenticación después de cargar componentes
+                        if (typeof initAuth === 'function') {
+                            initAuth();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error cargando componentes de autenticación:', error));
+
+            // Cargar componente de chatbot
+            fetch('../components/chatbot.html')
+                .then(response => response.text())
+                .then(html => {
+                    const chatbotContainer = document.getElementById('chatbotComponentContainer');
+                    if (chatbotContainer) {
+                        chatbotContainer.innerHTML = html;
+                        // Inicializar chatbot después de cargar componente
+                        if (typeof initChatbot === 'function') {
+                            initChatbot();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error cargando componente de chatbot:', error));
+                
+            // Animaciones de scroll
+            const scrollAnimations = document.querySelectorAll('.scroll-animation');
+            
+            const checkScroll = function() {
+                scrollAnimations.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.2;
+                    
+                    if (elementPosition < screenPosition) {
+                        element.classList.add('animate');
+                    }
+                });
+            };
+            
+            // Verificar posición inicial
+            setTimeout(checkScroll, 100);
+            
+            // Verificar al hacer scroll
+            window.addEventListener('scroll', checkScroll);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!-- Componente de Chatbot para Sensus -->
+<!-- Scripts para Dialogflow -->
+<script src="../js/dialogflow-client.js"></script>
+<div class="chatbot-container">
+    <!-- Botón para abrir el chatbot -->
+    <button id="chatbot-toggle" class="chatbot-toggle">
+        <i class="fas fa-comment-dots"></i>
+        <span class="chatbot-notification hidden">1</span>
+    </button>
+    
+    <!-- Ventana del chatbot -->
+    <div id="chatbot-window" class="chatbot-window hidden">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <div class="chatbot-avatar">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="chatbot-info">
+                    <h3>Asistente Sensus</h3>
+                    <p><i class="fas fa-circle status-indicator"></i> Disponible 24/7</p>
+                </div>
+            </div>
+            <button id="chatbot-close" class="chatbot-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div id="chatbot-messages" class="chatbot-messages">
+            <!-- Mensaje de bienvenida -->
+            <div class="chat-message bot-message">
+                <div class="message-content">
+                    <p>¡Hola! Soy el asistente virtual de Sensus. Estoy aquí para ayudarte con información sobre ansiedad, técnicas de relajación, o guiarte a través de nuestros recursos. ¿En qué puedo ayudarte hoy?</p>
+                </div>
+                <div class="message-time">Ahora</div>
+            </div>
+            
+            <!-- Sugerencias rápidas -->
+            <div class="quick-suggestions">
+                <button class="suggestion-btn" data-message="¿Qué es la ansiedad?">¿Qué es la ansiedad?</button>
+                <button class="suggestion-btn" data-message="Técnicas de relajación">Técnicas de relajación</button>
+                <button class="suggestion-btn" data-message="Quiero hacer el test">Quiero hacer el test</button>
+                <button class="suggestion-btn" data-message="Necesito ayuda profesional">Necesito ayuda profesional</button>
+            </div>
+        </div>
+        
+        <div class="chatbot-input">
+            <form id="chatbot-form">
+                <input type="text" id="chatbot-message-input" placeholder="Escribe tu mensaje aquí..." autocomplete="off">
+                <button type="submit" id="chatbot-send">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

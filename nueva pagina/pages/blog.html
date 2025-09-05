@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blog de Sensus - Artículos, recursos y consejos sobre ansiedad y salud mental">
+    <meta name="keywords" content="ansiedad, salud mental, bienestar, blog, artículos, consejos, recursos">
+    <title>Blog - Sensus</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/auth-menu.css">
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+    <link rel="stylesheet" href="../assets/css/modern.css">
+    <link rel="stylesheet" href="../assets/css/custom-color.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+    <style>
+        .blog-article-block {
+            background: #fff; 
+            border-radius: 14px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05); 
+            padding: 1.5rem; 
+            margin-bottom: 1.5rem; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .blog-article-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        .blog-article-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .blog-article-icon {
+            font-size: 2rem; 
+            color: var(--primary-color); 
+            background: rgba(74,144,226,0.1);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+        .blog-article-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .blog-article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .blog-categories {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .blog-category {
+            background: var(--primary-color-light);
+            color: var(--primary-color);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .blog-category:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        .blog-category.active {
+            background: var(--primary-color);
+            color: white;
+        }
+    </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../index.html">
+                        <span>Sensus</span>
+                    </a>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="../index.html" class="nav-item"><i class="fas fa-home"></i>Inicio</a>
+                    <a href="anxiety-types.html" class="nav-item"><i class="fas fa-brain"></i>Tipos de Ansiedad</a>
+                    <a href="evaluation.html" class="nav-item"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                    <a href="therapeutic-help.html" class="nav-item"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a>
+                    <a href="blog.html" class="nav-item active"><i class="fas fa-blog"></i>Blog</a>
+                    <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i>Contacto</a>
+                </div>
+                <div id="authMenuContainer" class="auth-menu-container">
+                    <!-- Los botones de autenticación del menú se cargarán dinámicamente con JavaScript -->
+                </div>
+                <button class="theme-toggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Menú móvil -->
+    <div class="mobile-nav">
+        <ul class="mobile-nav-links">
+            <li class="mobile-nav-item"><a href="../index.html"><i class="fas fa-home"></i>Inicio</a></li>
+            <li class="mobile-nav-item"><a href="anxiety-types.html"><i class="fas fa-brain"></i>Tipos de Ansiedad</a></li>
+            <li class="mobile-nav-item"><a href="evaluation.html"><i class="fas fa-clipboard-check"></i>Evaluación</a></li>
+            <li class="mobile-nav-item"><a href="therapeutic-help.html"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a></li>
+            <li class="mobile-nav-item active"><a href="blog.html"><i class="fas fa-blog"></i>Blog</a></li>
+            <li class="mobile-nav-item"><a href="contact.html"><i class="fas fa-envelope"></i>Contacto</a></li>
+            <li class="mobile-nav-item mobile-auth-item" id="mobileAuthMenuContainer">
+                <!-- Los botones de autenticación móvil se cargarán dinámicamente con JavaScript -->
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Overlay para el menú móvil -->
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="section page-hero">
+        <div id="particles-blog" class="section-particles"></div>
+        <div class="container">
+            <h1 class="section-title">Blog de Sensus</h1>
+            <p class="section-subtitle">Artículos, recursos y consejos para tu bienestar emocional</p>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="section">
+        <div class="container">
+            <div class="blog-categories animate-on-scroll" data-animation="fadeInUp">
+                <div class="blog-category active">Todos</div>
+                <div class="blog-category">Ansiedad</div>
+                <div class="blog-category">Bienestar</div>
+                <div class="blog-category">Mindfulness</div>
+                <div class="blog-category">Terapia</div>
+                <div class="blog-category">Consejos</div>
+            </div>
+            
+            <div class="blog-articles-container">
+                <section class="blog-article-block animate-on-scroll" data-animation="fadeInUp">
+                <div class="blog-article-header">
+                    <div class="blog-article-icon"><i class="fas fa-star"></i></div>
+                    <h2>Cómo manejar la ansiedad en el día a día</h2>
+                </div>
+                <p>Un artículo práctico con consejos y ejercicios para afrontar la ansiedad en situaciones cotidianas. Aprende técnicas efectivas que puedes aplicar en cualquier momento.</p>
+                <div class="blog-article-meta">
+                    <span><i class="far fa-calendar-alt"></i> 15 Ago 2023</span>
+                    <span><i class="far fa-user"></i> Equipo Sensus</span>
+                    <span><i class="far fa-comment"></i> 8 comentarios</span>
+                </div>
+            </section>
+
+            <section class="blog-article-block animate-on-scroll" data-animation="fadeInUp">
+                <div class="blog-article-header">
+                    <div class="blog-article-icon"><i class="fas fa-brain"></i></div>
+                    <h2>Entendiendo los diferentes tipos de ansiedad</h2>
+                </div>
+                <p>Conoce las diferencias entre los distintos tipos de ansiedad, sus síntomas característicos y cómo identificarlos para buscar el tratamiento adecuado.</p>
+                <div class="blog-article-meta">
+                    <span><i class="far fa-calendar-alt"></i> 28 Jul 2023</span>
+                    <span><i class="far fa-user"></i> Dra. Milena Paul</span>
+                    <span><i class="far fa-comment"></i> 12 comentarios</span>
+                </div>
+            </section>
+
+            <section class="blog-article-block animate-on-scroll" data-animation="fadeInUp">
+                <div class="blog-article-header">
+                    <div class="blog-article-icon"><i class="fas fa-heart"></i></div>
+                    <h2>Mindfulness: Una herramienta poderosa contra la ansiedad</h2>
+                </div>
+                <p>Descubre cómo la práctica regular de mindfulness puede ayudarte a reducir los síntomas de ansiedad y mejorar tu bienestar general. Incluye ejercicios prácticos para principiantes.</p>
+                <div class="blog-article-meta">
+                    <span><i class="far fa-calendar-alt"></i> 10 Jul 2023</span>
+                    <span><i class="far fa-user"></i> Daniel Reina</span>
+                    <span><i class="far fa-comment"></i> 15 comentarios</span>
+                </div>
+            </section>
+
+            <section class="blog-article-block animate-on-scroll" data-animation="fadeInUp">
+                <div class="blog-article-header">
+                    <div class="blog-article-icon"><i class="fas fa-book-medical"></i></div>
+                    <h2>Terapias efectivas para el tratamiento de la ansiedad</h2>
+                </div>
+                <p>Un repaso por las diferentes terapias psicológicas con evidencia científica para el tratamiento de los trastornos de ansiedad. Desde la terapia cognitivo-conductual hasta las más recientes innovaciones.</p>
+                <div class="blog-article-meta">
+                    <span><i class="far fa-calendar-alt"></i> 22 Jun 2023</span>
+                    <span><i class="far fa-user"></i> Evelyn Aponte</span>
+                    <span><i class="far fa-comment"></i> 9 comentarios</span>
+                </div>
+            </section>
+
+            <div class="pagination animate-on-scroll" data-animation="fadeInUp" style="display: flex; justify-content: center; margin-top: 2rem;">
+                <a href="#" class="pagination-item active">1</a>
+                <a href="#" class="pagination-item">2</a>
+                <a href="#" class="pagination-item">3</a>
+                <span class="pagination-dots">...</span>
+                <a href="#" class="pagination-item">10</a>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <!-- Sección de Newsletter -->
+    <section class="section" style="background-color: var(--primary-color-light);">
+        <div class="container">
+            <div class="newsletter-container animate-on-scroll" data-animation="fadeInUp" style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <h2 class="section-title">Suscríbete a nuestro Newsletter</h2>
+                <p class="section-subtitle">Recibe artículos, consejos y recursos directamente en tu correo electrónico.</p>
+                <form class="newsletter-form" style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <input type="email" placeholder="Tu correo electrónico" required style="flex: 1; padding: 0.8rem 1rem; border-radius: 8px; border: 1px solid #ddd;">
+                    <button type="submit" class="cta-button primary" style="padding: 0.8rem 1.5rem; border-radius: 8px;">Suscribirme</button>
+                </form>
+                <p style="font-size: 0.8rem; margin-top: 0.8rem; color: #666;">Al suscribirte, aceptas nuestra política de privacidad. Nunca compartiremos tu correo con terceros.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenedores para componentes dinámicos -->
+    <div id="authComponentsContainer"></div>
+    <div id="chatbotComponentContainer"></div>
+    
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span>Sensus</span>
+                    <p>Tu espacio seguro para el manejo de la ansiedad</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navegación</h4>
+                        <ul>
+                            <li><a href="../index.html">Inicio</a></li>
+                            <li><a href="anxiety-types.html">Tipos de Ansiedad</a></li>
+                            <li><a href="evaluation.html">Evaluación</a></li>
+                            <li><a href="therapeutic-help.html">Ayuda Terapéutica</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Recursos</h4>
+                        <ul>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="#">Preguntas Frecuentes</a></li>
+                            <li><a href="#">Testimonios</a></li>
+                            <li><a href="#">Recursos Gratuitos</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contacto</h4>
+                        <ul>
+                            <li><i class="fas fa-envelope"></i> sensusdes@gmail.com</li>
+                            <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                            <li><i class="fas fa-clock"></i> Lun-Vie: 9:00 - 18:00</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="https://instagram.com/sensus_des" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensus. Todos los derechos reservados.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="../assets/js/particles.min.js"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/modern.js"></script>
+    <script src="../assets/js/auth-menu.js"></script>
+    <script src="../assets/js/firebase-auth.js"></script>
+    <script src="../assets/js/blog.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+    <script>
+        // Cargar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar componentes de autenticación
+            fetch('../components/auth-forms.html')
+                .then(response => response.text())
+                .then(html => {
+                    const authContainer = document.getElementById('authComponentsContainer');
+                    if (authContainer) {
+                        authContainer.innerHTML = html;
+                        // Inicializar autenticación después de cargar componentes
+                        if (typeof initAuth === 'function') {
+                            initAuth();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error cargando componentes de autenticación:', error));
+
+            // Cargar componente de chatbot
+            fetch('../components/chatbot.html')
+                .then(response => response.text())
+                .then(html => {
+                    const chatbotContainer = document.getElementById('chatbotComponentContainer');
+                    if (chatbotContainer) {
+                        chatbotContainer.innerHTML = html;
+                        // Inicializar chatbot después de cargar componente
+                        if (typeof initChatbot === 'function') {
+                            initChatbot();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error cargando componente de chatbot:', error));
+                
+            // Animaciones al hacer scroll
+            const animateOnScrollElements = document.querySelectorAll('.animate-on-scroll');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const animation = entry.target.dataset.animation || 'fadeIn';
+                        entry.target.classList.add(animation);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            animateOnScrollElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Sensus - Encuentra tu calma. Plataforma de apoyo para personas con ansiedad.">
+    <meta name="keywords" content="ansiedad, salud mental, bienestar, terapia, meditación, mindfulness, manejo ansiedad, escala Hamilton, app calma mental, bienestar psicológico">
+    <meta name="author" content="Equipo Sensus">
+    <title>Sensus - Encuentra tu Calma</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="stylesheet" href="assets/css/chatbot.css">
+    <link rel="stylesheet" href="assets/css/modern.css">
+    <link rel="stylesheet" href="assets/css/custom-color.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/auth-menu.css">
+    <link rel="stylesheet" href="assets/css/menu-pro.css">
+    <link rel="stylesheet" href="assets/css/image-styles.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4a90e2">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="index.html">
+                        <span>Sensus</span>
+                    </a>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html" class="nav-item active"><i class="fas fa-home"></i>Inicio</a>
+                    <a href="pages/anxiety-types.html" class="nav-item"><i class="fas fa-brain"></i>Tipos de Ansiedad</a>
+                    <a href="pages/evaluation.html" class="nav-item"><i class="fas fa-clipboard-check"></i>Evaluación</a>
+                    <a href="pages/plan-personalizado.html" class="nav-item"><i class="fas fa-tasks"></i>Plan Personalizado</a>
+                    <a href="pages/therapeutic-help.html" class="nav-item"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a>
+                    <a href="pages/blog.html" class="nav-item"><i class="fas fa-blog"></i>Blog</a>
+                    <a href="pages/contact.html" class="nav-item"><i class="fas fa-envelope"></i>Contacto</a>
+                    <a href="pages/login.html" class="nav-item login-nav-item"><i class="fas fa-sign-in-alt"></i>Iniciar Sesión / Registro</a>
+                    <a href="pages/privacy.html" class="nav-item terms-nav-item" aria-label="Términos y Política de Privacidad"><i class="fas fa-file-contract"></i>Términos y Política de Privacidad</a>
+                </div>
+                <div id="authMenuContainer" class="auth-menu-container">
+                    <!-- Los botones de autenticación del menú se cargarán dinámicamente con JavaScript -->
+                </div>
+                <button class="theme-toggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Menú móvil -->
+    <div class="mobile-nav">
+        <ul class="mobile-nav-links">
+            <li class="mobile-nav-item active"><a href="index.html"><i class="fas fa-home"></i>Inicio</a></li>
+            <li class="mobile-nav-item"><a href="pages/anxiety-types.html"><i class="fas fa-brain"></i>Tipos de Ansiedad</a></li>
+            <li class="mobile-nav-item"><a href="pages/evaluation.html"><i class="fas fa-clipboard-check"></i>Evaluación</a></li>
+            <li class="mobile-nav-item"><a href="pages/plan-personalizado.html"><i class="fas fa-tasks"></i>Plan Personalizado</a></li>
+            <li class="mobile-nav-item"><a href="pages/therapeutic-help.html"><i class="fas fa-hands-helping"></i>Ayuda Terapéutica</a></li>
+            <li class="mobile-nav-item"><a href="pages/blog.html"><i class="fas fa-blog"></i>Blog</a></li>
+            <li class="mobile-nav-item"><a href="pages/contact.html"><i class="fas fa-envelope"></i>Contacto</a></li>
+            <li class="mobile-nav-item mobile-auth-item" id="mobileAuthMenuContainer">
+                <!-- Los botones de autenticación móvil se cargarán dinámicamente con JavaScript -->
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Overlay para el menú móvil -->
+    <div class="overlay"></div>
+    <!-- Sección principal minimalista -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="hero-content animate-on-scroll" data-animation="fadeInLeft">
+                <img src="assets/images/Logo.jpg" alt="Logo de Sensus - Plataforma de bienestar mental" class="hero-logo" loading="lazy">
+                <div class="hero-badge">Tu espacio seguro para el bienestar mental</div>
+                <h1 class="hero-title" role="heading" aria-level="1">Encuentra tu Calma. Maneja la Ansiedad a tu Ritmo.</h1>
+                <p class="hero-subtitle">Sensus es tu espacio seguro y personal para el manejo de la ansiedad, basado en evidencia científica.</p>
+                <div class="hero-buttons">
+                    <a href="pages/hamilton-test.html" class="cta-button primary" id="startFreeBtn">Empieza Gratis <i class="fas fa-arrow-right"></i></a>
+                    <a href="pages/anxiety-types.html" class="cta-button secondary">Conoce Más <i class="fas fa-info-circle"></i></a>
+                </div>
+            </div>
+            <img src="assets/images/meditacion.webp" alt="Ilustración de persona meditando en entorno sereno" class="hero-image animate-on-scroll" data-animation="fadeInRight" loading="lazy">
+        </div>
+        <div id="particles-js"></div>
+    </section>
+    <!-- Cómo Funciona Sensus -->
+    <section class="section" id="how-it-works">
+        <div id="particles-how" class="section-particles"></div>
+        <div class="container">
+            <h2 class="section-title animate-on-scroll" data-animation="fadeInUp" role="heading" aria-level="2">Cómo Funciona Sensus</h2>
+            <p class="section-subtitle animate-on-scroll" data-animation="fadeInUp">Un proceso en tres pasos simples y efectivo para ayudarte a manejar tu ansiedad y encontrar la calma que necesitas.</p>
+            
+            <div class="section-image-container animate-on-scroll" data-animation="fadeInUp">
+                <img src="assets/images/mindfulness-practice.svg" alt="Ilustración de personas practicando técnicas de mindfulness y respiración" class="section-image">
+            </div>
+            
+            <div class="features-container">
+                <div class="feature-card animate-on-scroll" data-animation="fadeInLeft">
+                    <div class="feature-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="feature-title" role="heading" aria-level="3">Evaluación Personalizada</h3>
+                    <p class="feature-description">Completa nuestra evaluación basada en la Escala de Ansiedad de Hamilton (HARS) para determinar tu nivel de ansiedad y recibir recomendaciones específicas para tu situación.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll" data-animation="fadeInUp">
+                    <div class="feature-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3 class="feature-title" role="heading" aria-level="3">Plan Personalizado</h3>
+                    <p class="feature-description">Recibe un plan de acción adaptado a tus necesidades específicas y nivel de ansiedad, con ejercicios como respiración diafragmática y mindfulness, y técnicas probadas científicamente.</p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll" data-animation="fadeInRight">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title" role="heading" aria-level="3">Seguimiento Continuo</h3>
+                    <p class="feature-description">Accede a herramientas y recursos para monitorear tu progreso y ajustar tu plan según sea necesario, con notificaciones diarias y gráficos de progreso, y apoyo constante en tu camino.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Nuestro Equipo -->
+    <section class="section" id="team">
+        <div id="particles-team" class="section-particles"></div>
+        <div class="container">
+            <h2 class="section-title animate-on-scroll" data-animation="fadeInUp" role="heading" aria-level="2">Nuestro Equipo</h2>
+            <p class="section-subtitle animate-on-scroll" data-animation="fadeInUp">Conoce a los profesionales dedicados a ayudarte a encontrar tu calma y manejar la ansiedad de forma efectiva.</p>
+            
+            <div class="team-container">
+                <div class="team-card animate-on-scroll" data-animation="fadeInUp">
+                    <img src="assets/images/team-member1.jpg" alt="Fotografía de Daniel Reina - Programador y Ayudante de Psicología" class="team-image" loading="lazy">
+                    <div class="team-info">
+                        <h3 class="team-name" role="heading" aria-level="3">Daniel Reina</h3>
+                        <p class="team-role">Programador y Ayudante de Psicología</p>
+                        <p class="team-bio">Especialista en desarrollo de aplicaciones para salud mental con experiencia en terapias cognitivo-conductuales.</p>
+                        <div class="team-social">
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card animate-on-scroll" data-animation="fadeInUp">
+                    <img src="assets/images/team-member2.jpg" alt="Fotografía de Evelyn Aponte - Programadora y Experta en UX para aplicaciones de bienestar mental" class="team-image" loading="lazy">
+                    <div class="team-info">
+                        <h3 class="team-name" role="heading" aria-level="3">Evelyn Aponte</h3>
+                        <p class="team-role">Programadora y Ayudante de Psicología</p>
+                        <p class="team-bio">Experta en experiencia de usuario y diseño de interfaces para aplicaciones de bienestar mental.</p>
+                        <div class="team-social">
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card animate-on-scroll" data-animation="fadeInUp">
+                    <img src="assets/images/team-member3.jpg" alt="Fotografía de Dayan Gaviria - Programador especializado en análisis de datos para tratamientos personalizados" class="team-image" loading="lazy">
+                    <div class="team-info">
+                        <h3 class="team-name" role="heading" aria-level="3">Dayan Gaviria</h3>
+                        <p class="team-role">Programador y Ayudante de Psicología</p>
+                        <p class="team-bio">Especializado en análisis de datos y desarrollo de algoritmos para personalización de tratamientos.</p>
+                        <div class="team-social">
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card animate-on-scroll" data-animation="fadeInUp">
+                    <img src="assets/images/team-member4.jpg" alt="Fotografía de Milena Paul - Psicóloga Clínica especializada en trastornos de ansiedad" class="team-image" loading="lazy">
+                    <div class="team-info">
+                        <h3 class="team-name" role="heading" aria-level="3">Milena Paul</h3>
+                        <p class="team-role">Psicóloga Clínica</p>
+                        <p class="team-bio">Psicóloga con más de 10 años de experiencia en el tratamiento de trastornos de ansiedad y estrés.</p>
+                        <div class="team-social">
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonios -->    
+    <section class="section testimonials-section" id="testimonials">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll" data-animation="fadeInUp" role="heading" aria-level="2">Lo Que Dicen Nuestros Usuarios</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate-on-scroll" data-animation="fadeInLeft">
+                    <div class="testimonial-content">
+                        <p>"Sensus me ha ayudado a entender mi ansiedad y a desarrollar herramientas para manejarla. Los ejercicios diarios han marcado una gran diferencia en mi vida."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="assets/images/user1.jpg" alt="Foto de perfil de usuario" class="testimonial-avatar" loading="lazy">
+                        <div class="testimonial-info">
+                            <h4 class="testimonial-name" role="heading" aria-level="4">Laura Martínez</h4>
+                            <p class="testimonial-title">Estudiante universitaria</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card animate-on-scroll" data-animation="fadeInUp">
+                    <div class="testimonial-content">
+                        <p>"Como profesional con alta presión laboral, Sensus me ha proporcionado técnicas efectivas para gestionar el estrés y la ansiedad. Ahora puedo concentrarme mejor en mi trabajo."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="assets/images/user2.jpg" alt="Foto de perfil de usuario" class="testimonial-avatar" loading="lazy">
+                        <div class="testimonial-info">
+                            <h4 class="testimonial-name" role="heading" aria-level="4">Carlos Rodríguez</h4>
+                            <p class="testimonial-title">Ingeniero de software</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card animate-on-scroll" data-animation="fadeInRight">
+                    <div class="testimonial-content">
+                        <p>"La evaluación personalizada me ayudó a identificar patrones específicos de mi ansiedad que no conocía. Los recursos educativos son excelentes y basados en evidencia científica."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="assets/images/user3.jpg" alt="Foto de perfil de usuario" class="testimonial-avatar" loading="lazy">
+                        <div class="testimonial-info">
+                            <h4 class="testimonial-name" role="heading" aria-level="4">Elena Gómez</h4>
+                            <p class="testimonial-title">Profesora</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contacto -->
+    <section class="section" id="contact">
+        <div id="particles-contact" class="section-particles"></div>
+        <div class="container">
+            <h2 class="section-title animate-on-scroll" data-animation="fadeInUp" role="heading" aria-level="2">Contáctanos</h2>
+            <p class="section-subtitle animate-on-scroll" data-animation="fadeInUp">Estamos aquí para ayudarte en tu camino hacia el bienestar mental.</p>
+            
+            <div class="section-image-container animate-on-scroll" data-animation="fadeInUp">
+                <img src="assets/images/support-team.svg" alt="Equipo de soporte ayudando a personas con ansiedad" class="section-image">
+            </div>
+            
+            <div class="contact-container animate-on-scroll" data-animation="fadeInUp">
+                <div class="contact-info animate-on-scroll" data-animation="fadeInLeft">
+                    <div class="contact-method">
+                        <i class="fas fa-envelope"></i>
+                        <div class="method-info">
+                            <h4 role="heading" aria-level="4">Email</h4>
+                            <p>sensusdes@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-phone"></i>
+                        <div class="method-info">
+                            <h4 role="heading" aria-level="4">Teléfono</h4>
+                            <p>+1 (800) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-clock"></i>
+                        <div class="method-info">
+                            <h4 role="heading" aria-level="4">Horario</h4>
+                            <p>Lunes a Viernes: 9:00 - 18:00</p>
+                        </div>
+                    </div>
+                    <div class="contact-social">
+                        <h4 role="heading" aria-level="4">Síguenos</h4>
+                        <div class="social-icons">
+                            <a href="https://instagram.com/sensus_des" class="social-icon" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="social-icon" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-container animate-on-scroll" data-animation="fadeInRight">
+                    <form class="contact-form" action="https://formspree.io/f/xanbevjp" method="POST">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Nombre</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Asunto</label>
+                            <input type="text" id="subject" name="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Mensaje</label>
+                            <textarea id="message" name="message" rows="5" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="form-submit cta-button primary" aria-label="Enviar mensaje de contacto">
+                            Enviar Mensaje
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="assets/images/calm-mind.svg" alt="Ilustración de mente en calma y equilibrio" class="footer-image">
+                    <span>Sensus</span>
+                    <p>Tu espacio seguro para el manejo de la ansiedad</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 role="heading" aria-level="4">Navegación</h4>
+                        <ul>
+                            <li><a href="index.html">Inicio</a></li>
+                            <li><a href="pages/anxiety-types.html">Tipos de Ansiedad</a></li>
+                            <li><a href="pages/evaluation.html">Evaluación</a></li>
+                            <li><a href="pages/therapeutic-help.html">Ayuda Terapéutica</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 role="heading" aria-level="4">Recursos</h4>
+                        <ul>
+                            <li><a href="pages/blog.html">Blog</a></li>
+                            <li><a href="#">Preguntas Frecuentes</a></li>
+                            <li><a href="#">Testimonios</a></li>
+                            <li><a href="#">Recursos Gratuitos</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 role="heading" aria-level="4">Contacto</h4>
+                        <ul>
+                            <li><i class="fas fa-envelope"></i> sensusdes@gmail.com</li>
+                            <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                            <li><i class="fas fa-clock"></i> Lun-Vie: 9:00 - 18:00</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="https://instagram.com/sensus_des" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensus. Todos los derechos reservados.</p>
+                <div class="footer-bottom-links">
+                    <a href="pages/privacy.html">Política de Privacidad</a>
+                    <a href="pages/privacy.html">Términos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Componentes de Autenticación -->
+    <div id="authComponentsContainer"></div>
+
+    <!-- Componente de Chatbot -->
+    <div id="chatbotComponentContainer"></div>
+
+    <!-- Scripts -->
+    <script src="assets/js/particles.min.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/init-auth.js"></script>
+    <script src="assets/js/auth-menu.js"></script>
+    <script src="assets/js/firebase-auth.js"></script>
+    <script src="assets/js/chatbot.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/modern.js"></script>
+    <script>
+        // Cargar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar componentes de autenticación
+            fetch('components/auth-forms.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('authComponentsContainer').innerHTML = html;
+                    // Inicializar autenticación después de cargar componentes
+                    if (typeof initAuth === 'function') {
+                        initAuth();
+                    }
+                });
+
+            // Cargar componente de chatbot
+            fetch('components/chatbot.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('chatbotComponentContainer').innerHTML = html;
+                    // Inicializar chatbot después de cargar componente
+                    if (typeof initChatbot === 'function') {
+                        initChatbot();
+                    }
+                });
+
+            // Mobile menu toggle
+            document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+                document.querySelector('.mobile-nav').classList.toggle('active');
+                document.querySelector('.overlay').classList.toggle('active');
+            });
+
+            // Cerrar menú móvil al hacer clic en overlay
+            document.querySelector('.overlay').addEventListener('click', function() {
+                document.querySelector('.mobile-nav').classList.remove('active');
+                document.querySelector('.overlay').classList.remove('active');
+            });
+
+            // Scroll animation
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('.main-header');
+                header.classList.toggle('scrolled', window.scrollY > 50);
+            });
+            
+            // Registrar Service Worker para PWA
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                    navigator.serviceWorker.register('/service-worker.js')
+                        .then(function(registration) {
+                            console.log('Service Worker registrado con éxito:', registration.scope);
+                        })
+                        .catch(function(error) {
+                            console.log('Error al registrar el Service Worker:', error);
+                        });
+                });
+            }
+        });
+    </script>
+    <script src="assets/js/particles.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Fondo circular con gradiente zen -->
+  <circle cx="16" cy="16" r="16" fill="url(#grad1)" />
+  
+  <!-- Definición del gradiente -->
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4682B4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#228B22;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Hoja estilizada -->
+  <path d="M16,7 C12,7 9,10 8,14 C7,18 9,22 12,24 C15,26 19,26 22,24 C20,28 16,29 12,28 C18,30 24,28 26,22 C28,16 24,9 16,7 Z" 
+        fill="#F0F8FF" 
+        stroke="#F0F8FF" 
+        stroke-width="0.5" />
+  
+  <!-- Círculo zen (representa equilibrio) -->
+  <circle cx="16" cy="16" r="3" fill="none" stroke="#F0F8FF" stroke-width="1" />
+  
+  <!-- Animación suave de respiración -->
+  <animate 
+    xlink:href="#breathe"
+    attributeName="r" 
+    values="3;3.5;3" 
+    dur="4s" 
+    repeatCount="indefinite" />
+</svg>
